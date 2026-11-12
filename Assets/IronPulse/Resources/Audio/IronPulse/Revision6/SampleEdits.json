@@ -1,0 +1,1567 @@
+{
+  "revision": 6,
+  "format": "48000 Hz / mono / signed 16-bit PCM WAV",
+  "license": "CC0-1.0 for all current Revision6 sound recordings; historical CC-BY-3.0 notices are retained as archive documentation only",
+  "musicIncluded": false,
+  "note": "Rebuilt from original downloads through float32 processing and a single final PCM16 quantization. Pistol fourth crop corrected to an actual report; primary shotgun replaced by clean Remington 870 source. Movement banks use physical soles, cloth and air pressure, never blades. Freesound inputs are HQ MP3 previews; WAV export/resampling is compatibility, not a claim of lossless/high-resolution source improvement.",
+  "samples": [
+    {
+      "asset": "pistol/45_zoom_1.wav",
+      "author": "C-V",
+      "title": ".45 Auto Gunshots",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/C-V/sounds/835199/",
+      "sourceDownload": "https://cdn.freesound.org/previews/835/835199_8956746-hq.mp3",
+      "sourceFile": "freesound/pistol_zoom.mp3",
+      "sourceDescription": "HQ MP3 preview of physical Zoom recorder take",
+      "sourceCropSeconds": [
+        1.265312,
+        1.691145
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.425833,
+      "peak": 0.889984130859375,
+      "sha256": "080b697cd69f697a5ca93ddb4f9c4b4408f4333ec4110ebc2abe3211fe540458"
+    },
+    {
+      "asset": "pistol/45_zoom_2.wav",
+      "author": "C-V",
+      "title": ".45 Auto Gunshots",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/C-V/sounds/835199/",
+      "sourceDownload": "https://cdn.freesound.org/previews/835/835199_8956746-hq.mp3",
+      "sourceFile": "freesound/pistol_zoom.mp3",
+      "sourceDescription": "HQ MP3 preview of physical Zoom recorder take",
+      "sourceCropSeconds": [
+        5.038229,
+        5.465708
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.427479,
+      "peak": 0.889984130859375,
+      "sha256": "99dbaa1f2cad9aa8ebd356132b65c956666951587bbb34a022c30128eb43cf9f"
+    },
+    {
+      "asset": "pistol/45_zoom_3.wav",
+      "author": "C-V",
+      "title": ".45 Auto Gunshots",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/C-V/sounds/835199/",
+      "sourceDownload": "https://cdn.freesound.org/previews/835/835199_8956746-hq.mp3",
+      "sourceFile": "freesound/pistol_zoom.mp3",
+      "sourceDescription": "HQ MP3 preview of physical Zoom recorder take",
+      "sourceCropSeconds": [
+        9.0025,
+        9.431188
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.428687,
+      "peak": 0.889984130859375,
+      "sha256": "d3fb9e9dbbc3310288fe0fa77f461224386af100a77c8d4b4bec636203e2a915"
+    },
+    {
+      "asset": "pistol/45_zoom_4.wav",
+      "author": "C-V",
+      "title": ".45 Auto Gunshots",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/C-V/sounds/835199/",
+      "sourceDownload": "https://cdn.freesound.org/previews/835/835199_8956746-hq.mp3",
+      "sourceFile": "freesound/pistol_zoom.mp3",
+      "sourceDescription": "HQ MP3 preview of physical Zoom recorder take",
+      "sourceCropSeconds": [
+        11.587417,
+        12.022896
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.435479,
+      "peak": 0.889984130859375,
+      "sha256": "28ac6441a846d286c65908b00ebaa558e74b6e0a5449724702cf4d52bc2b85df"
+    },
+    {
+      "asset": "rifle/ak47_schoeps_1.wav",
+      "author": "Felix Blume",
+      "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/felix.blume/sounds/136399/",
+      "sourceDownload": "https://cdn.freesound.org/previews/136/136399_1661766-hq.mp3",
+      "sourceFile": "freesound/rifle_schoeps.mp3",
+      "sourceDescription": "HQ MP3 preview; Schoeps CCM41/CCM8 and Sound Devices 552/744T",
+      "sourceCropSeconds": [
+        0.057833,
+        0.572
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.514167,
+      "peak": 0.8900146484375,
+      "sha256": "5ac17df8e4511a47168cf99db3f3ff6fcaeef72dbec5538a34f10affa2a93c4a"
+    },
+    {
+      "asset": "rifle/ak47_schoeps_2.wav",
+      "author": "Felix Blume",
+      "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/felix.blume/sounds/136399/",
+      "sourceDownload": "https://cdn.freesound.org/previews/136/136399_1661766-hq.mp3",
+      "sourceFile": "freesound/rifle_schoeps.mp3",
+      "sourceDescription": "HQ MP3 preview; Schoeps CCM41/CCM8 and Sound Devices 552/744T",
+      "sourceCropSeconds": [
+        4.624167,
+        5.133
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.508833,
+      "peak": 0.889984130859375,
+      "sha256": "cc0462d9950d038039f7f6de2ae4cc7b5d21cbb1b8daa440f8675233d20065cb"
+    },
+    {
+      "asset": "rifle/ak47_schoeps_3.wav",
+      "author": "Felix Blume",
+      "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/felix.blume/sounds/136399/",
+      "sourceDownload": "https://cdn.freesound.org/previews/136/136399_1661766-hq.mp3",
+      "sourceFile": "freesound/rifle_schoeps.mp3",
+      "sourceDescription": "HQ MP3 preview; Schoeps CCM41/CCM8 and Sound Devices 552/744T",
+      "sourceCropSeconds": [
+        10.153583,
+        10.66102
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.507437,
+      "peak": 0.8900146484375,
+      "sha256": "96266e46d3f86b86be8ea9b1861b80413391859e2fb5c88b48b7f860683e1f0e"
+    },
+    {
+      "asset": "rifle/ak47_schoeps_4.wav",
+      "author": "Felix Blume",
+      "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/felix.blume/sounds/136399/",
+      "sourceDownload": "https://cdn.freesound.org/previews/136/136399_1661766-hq.mp3",
+      "sourceFile": "freesound/rifle_schoeps.mp3",
+      "sourceDescription": "HQ MP3 preview; Schoeps CCM41/CCM8 and Sound Devices 552/744T",
+      "sourceCropSeconds": [
+        14.767312,
+        15.27702
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.509708,
+      "peak": 0.889984130859375,
+      "sha256": "58939ae8a36f73f5d39d1cbac4835486517462af30d0156def76f1bb62338822"
+    },
+    {
+      "asset": "shotgun/target_shotgun.wav",
+      "author": "areniporgen",
+      "title": "Remington 870 close 12x70mm shotgun",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/areniporgen/sounds/702672/",
+      "sourceDownload": "https://cdn.freesound.org/previews/702/702672_15072041-hq.mp3",
+      "sourceFile": "quality-audit-sources/remington_close.mp3",
+      "sourceDescription": "HQ MP3 preview of a real close exterior Remington 870 12x70mm recording; original metadata 48 kHz / 32-bit stereo",
+      "sourceCropSeconds": [
+        0.035,
+        0.75
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.715,
+      "peak": 0.9000244140625,
+      "sha256": "ccccf988178833e86f0ffeaee83d5efede46eed24369390d1d86c3dee7091c80"
+    },
+    {
+      "asset": "shotgun_tail/outdoor_report.wav",
+      "author": "moosegravy",
+      "title": "Distant shotgun 1.wav",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/moosegravy/sounds/431822/",
+      "sourceDownload": "https://cdn.freesound.org/previews/431/431822_6138164-hq.mp3",
+      "sourceFile": "freesound/shotgun_tail.mp3",
+      "sourceDescription": "HQ MP3 preview; RODE NTG-1 outdoor gunshot",
+      "sourceCropSeconds": [
+        0.316979,
+        0.889291
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.572313,
+      "peak": 0.680023193359375,
+      "sha256": "aded5885394f6b00ff51a409a00f6ff2f618d5f8d7563e736e9180a3f62d20dd"
+    },
+    {
+      "asset": "mechanism_open/cock_unlock.wav",
+      "author": "SpringySpringo",
+      "title": "Gun reload sounds",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/gun-reload-sounds",
+      "sourceDownload": "https://opengameart.org/sites/default/files/shotguncock_0.wav",
+      "sourceFile": "reload/shotguncock_0.wav",
+      "sourceDescription": "Physical airsoft mechanism recordings",
+      "sourceCropSeconds": [
+        0.05225,
+        0.24
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.18775,
+      "peak": 0.889984130859375,
+      "sha256": "371b0f3764e20ec1ceeddf3f7a52695ad86df8504fe01a6943ea8ee025e74b11"
+    },
+    {
+      "asset": "mechanism_open/machine_latch.wav",
+      "author": "ken788",
+      "title": "Machine_Gun_Reload.wav",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/ken788/sounds/386777/",
+      "sourceDownload": "https://cdn.freesound.org/previews/386/386777_5768130-hq.mp3",
+      "sourceFile": "freesound/mechanism.mp3",
+      "sourceDescription": "HQ MP3 preview; mechanical weapon reload",
+      "sourceCropSeconds": [
+        0.069979,
+        0.240021
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.170042,
+      "peak": 0.889984130859375,
+      "sha256": "a9a85f3dd1f9d45dec97e87f01b5d41cb2659bb294dd5ae8f57d9a97b9a7f9c0"
+    },
+    {
+      "asset": "mechanism_open/rifle_latch.wav",
+      "author": "SpringySpringo",
+      "title": "Gun reload sounds",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/gun-reload-sounds",
+      "sourceDownload": "https://opengameart.org/sites/default/files/assaultriflereload1_0.wav",
+      "sourceFile": "reload/assaultriflereload1_0.wav",
+      "sourceDescription": "Physical airsoft mechanism recordings",
+      "sourceCropSeconds": [
+        0.201875,
+        0.28
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.078125,
+      "peak": 0.889984130859375,
+      "sha256": "6efd6305b5f92f968ec63b931532c1d3d9562c6fc5d4f76e2fee650f324aa34f"
+    },
+    {
+      "asset": "mechanism_shell/shell_seat_1.wav",
+      "author": "ken788",
+      "title": "Machine_Gun_Reload.wav",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/ken788/sounds/386777/",
+      "sourceDownload": "https://cdn.freesound.org/previews/386/386777_5768130-hq.mp3",
+      "sourceFile": "freesound/mechanism.mp3",
+      "sourceDescription": "HQ MP3 preview; mechanical weapon reload",
+      "sourceCropSeconds": [
+        1.524062,
+        1.68002
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.155958,
+      "peak": 0.889984130859375,
+      "sha256": "a270e2f92e889a6e74684bb49266d3118b92a4a890523c8f69655d6e9a808ede"
+    },
+    {
+      "asset": "mechanism_shell/shell_seat_2.wav",
+      "author": "ken788",
+      "title": "Machine_Gun_Reload.wav",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/ken788/sounds/386777/",
+      "sourceDownload": "https://cdn.freesound.org/previews/386/386777_5768130-hq.mp3",
+      "sourceFile": "freesound/mechanism.mp3",
+      "sourceDescription": "HQ MP3 preview; mechanical weapon reload",
+      "sourceCropSeconds": [
+        1.7,
+        1.85675
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.15675,
+      "peak": 0.889984130859375,
+      "sha256": "a1f3e1cec3190292168dc40703fc5f66c9d4e3354dac133b47c5f522b92b3cb0"
+    },
+    {
+      "asset": "mechanism_shell/shell_seat_3.wav",
+      "author": "SpringySpringo",
+      "title": "Gun reload sounds",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/gun-reload-sounds",
+      "sourceDownload": "https://opengameart.org/sites/default/files/gunreload1.wav",
+      "sourceFile": "reload/gunreload1.wav",
+      "sourceDescription": "Physical airsoft mechanism recordings",
+      "sourceCropSeconds": [
+        0.683021,
+        0.840021
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.157,
+      "peak": 0.889984130859375,
+      "sha256": "0a22ebc57e1e2a6649dc1c31c7d18dade455276d292bd6a3db535cdeda07e799"
+    },
+    {
+      "asset": "mechanism_close/cock_lock.wav",
+      "author": "SpringySpringo",
+      "title": "Gun reload sounds",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/gun-reload-sounds",
+      "sourceDownload": "https://opengameart.org/sites/default/files/shotguncock_0.wav",
+      "sourceFile": "reload/shotguncock_0.wav",
+      "sourceDescription": "Physical airsoft mechanism recordings",
+      "sourceCropSeconds": [
+        0.24,
+        0.473812
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.233813,
+      "peak": 0.889984130859375,
+      "sha256": "43d6801eaebeff0c8dc970974128289e2333b9a791c664162053a9c4d469d971"
+    },
+    {
+      "asset": "mechanism_close/machine_lock.wav",
+      "author": "ken788",
+      "title": "Machine_Gun_Reload.wav",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/ken788/sounds/386777/",
+      "sourceDownload": "https://cdn.freesound.org/previews/386/386777_5768130-hq.mp3",
+      "sourceFile": "freesound/mechanism.mp3",
+      "sourceDescription": "HQ MP3 preview; mechanical weapon reload",
+      "sourceCropSeconds": [
+        0.901542,
+        1.08
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.178458,
+      "peak": 0.889984130859375,
+      "sha256": "407d2cdafd0369f958041f00549a72df847c5c830aa518b856f2a6f95d9b6d0d"
+    },
+    {
+      "asset": "mechanism_close/action_snap.wav",
+      "author": "SpringySpringo",
+      "title": "Gun reload sounds",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/gun-reload-sounds",
+      "sourceDownload": "https://opengameart.org/sites/default/files/assaultriflereload1_0.wav",
+      "sourceFile": "reload/assaultriflereload1_0.wav",
+      "sourceDescription": "Physical airsoft mechanism recordings",
+      "sourceCropSeconds": [
+        1.25,
+        1.483896
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.233896,
+      "peak": 0.889984130859375,
+      "sha256": "eda89224c41c1ef336cb2d12544b24b028f602b35b581a031a6d57306ca3a421"
+    },
+    {
+      "asset": "metal/armor_hit_1.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_hit_01.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.016229,
+        0.163812
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.147583,
+      "peak": 0.889984130859375,
+      "sha256": "7ba3ea45559e8e66df2abb8dbdb27363f433caa3b5d1d823e3daf75cd7146023"
+    },
+    {
+      "asset": "metal/armor_hit_2.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_hit_02.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.00575,
+        0.261167
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.255417,
+      "peak": 0.8900146484375,
+      "sha256": "22459072e4886ce790aed25c12bb43a3d530f26cfed704ea58a815229e565a84"
+    },
+    {
+      "asset": "metal/armor_hit_4.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_hit_04.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.020521,
+        0.227209
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.206687,
+      "peak": 0.889984130859375,
+      "sha256": "763b79a8888dc7ef435639191ed06eac69aabaa282a29d1c2f17d34c3f8b9d7f"
+    },
+    {
+      "asset": "metal/armor_hit_5.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_hit_05.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.016708,
+        0.199041
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.182333,
+      "peak": 0.889984130859375,
+      "sha256": "d6183f37f55fac7852caa0155aae8644c96f645adb7c49bdaada23a082d77a52"
+    },
+    {
+      "asset": "plate/sheet_rupture_1.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_sheet_01.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.011083,
+        0.288916
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.277833,
+      "peak": 0.889984130859375,
+      "sha256": "66939d67dd924549c8e327f1644462fc5c187b5947dd1ef2920d356d70a8365f"
+    },
+    {
+      "asset": "plate/sheet_rupture_2.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_sheet_02.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.006854,
+        0.341312
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.334458,
+      "peak": 0.889984130859375,
+      "sha256": "aa05577fbc0faaf88ae5c64c946fc03ceaec0357f167174c39491617ab3f3c64"
+    },
+    {
+      "asset": "plate/sheet_rupture_4.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_sheet_04.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.002938,
+        0.271417
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.268479,
+      "peak": 0.889984130859375,
+      "sha256": "28f8c49ca6f3a55f1e2d54cb28311191425beb87ca6a336a0c5bebb6221b4d34"
+    },
+    {
+      "asset": "plate/sheet_rupture_5.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_sheet_05.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.003771,
+        0.241688
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.237917,
+      "peak": 0.8900146484375,
+      "sha256": "7e53aa6a98ca60a02854391debf0ea37d3c14f5d5adfc3ee19ae18804a184121"
+    },
+    {
+      "asset": "plate/metal_fall.wav",
+      "author": "rubberduck",
+      "title": "100 CC0 metal and wood SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "sourceFile": "metal/100-CC0-wood-metal-SFX/metal_falling_02.ogg",
+      "sourceDescription": "Metal sheet/tool/impact foley",
+      "sourceCropSeconds": [
+        0.026542,
+        0.769688
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.743146,
+      "peak": 0.8900146484375,
+      "sha256": "88240360a2ae469cc50b6ee5e1349a5b1c954ab9b9c5134dbaaf0a14eb5313ff"
+    },
+    {
+      "asset": "punch/meat_impact_1.wav",
+      "author": "Iwan qubodup Gabovitch",
+      "title": "Impact",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/impact",
+      "sourceDownload": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+      "sourceFile": "impacts/qubodupImpact/qubodupImpact/qubodupImpactMeat01.flac",
+      "sourceDescription": "Impact foley; lossless FLAC",
+      "sourceCropSeconds": [
+        0.013458,
+        0.475271
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.461813,
+      "peak": 0.8900146484375,
+      "sha256": "1db96ce69766dca57a27c151802495a57ac9261e0f095383bb3a69532cff0c6a"
+    },
+    {
+      "asset": "punch/meat_impact_2.wav",
+      "author": "Iwan qubodup Gabovitch",
+      "title": "Impact",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/impact",
+      "sourceDownload": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+      "sourceFile": "impacts/qubodupImpact/qubodupImpact/qubodupImpactMeat02.flac",
+      "sourceDescription": "Impact foley; lossless FLAC",
+      "sourceCropSeconds": [
+        0.000292,
+        0.475084
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.474792,
+      "peak": 0.8900146484375,
+      "sha256": "a6cf93f767da83474902f1a3d5c4f818981138fce67e432dc5db2b094e9bab56"
+    },
+    {
+      "asset": "punch/stone_impact.wav",
+      "author": "Iwan qubodup Gabovitch",
+      "title": "Impact",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/impact",
+      "sourceDownload": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+      "sourceFile": "impacts/qubodupImpact/qubodupImpact/qubodupImpactStone.flac",
+      "sourceDescription": "Impact foley; lossless FLAC",
+      "sourceCropSeconds": [
+        0.0,
+        0.169708
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.169708,
+      "peak": 0.8900146484375,
+      "sha256": "c5d563f6ad1cd6605583001320161265f763b0ff9e5b09ff7e1976c1aeea9562"
+    },
+    {
+      "asset": "metal/dense_metal_impact.wav",
+      "author": "Iwan qubodup Gabovitch",
+      "title": "Impact",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/impact",
+      "sourceDownload": "https://opengameart.org/sites/default/files/qubodupImpact.7z",
+      "sourceFile": "impacts/qubodupImpact/qubodupImpact/qubodupImpactMetal.flac",
+      "sourceDescription": "Impact foley; lossless FLAC",
+      "sourceCropSeconds": [
+        0.0,
+        0.205687
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.205687,
+      "peak": 0.889984130859375,
+      "sha256": "a4906cfeb7ca4e2fe2a5a836dcfc9de4e41ac82b762c9c740945727bfce81f17"
+    },
+    {
+      "asset": "body/leather_grip_2.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/quiver-leather-squeeze-02.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.010438,
+        0.65
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.639563,
+      "peak": 0.889984130859375,
+      "sha256": "fd4d90d336757d8108c3fb2cde364c516f0d8ef6d610385bbf0407c87ce4ff60"
+    },
+    {
+      "asset": "body/leather_grip_5.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/quiver-leather-squeeze-05.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.013292,
+        0.429959
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.416667,
+      "peak": 0.889984130859375,
+      "sha256": "554a70af89609a5bc01d6a93dee561bdb16b664afe46b1dd614eb6d4e8270d05"
+    },
+    {
+      "asset": "body/leather_grip_8.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/quiver-leather-squeeze-08.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.012583,
+        0.366646
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.354063,
+      "peak": 0.889984130859375,
+      "sha256": "5afb90df2ed950721583d6a98219836a6db4c055d9b5af5cd38008f943a701a5"
+    },
+    {
+      "asset": "wet/squish_1.wav",
+      "author": "EZduzziteh",
+      "title": "Squish Sounds Effects",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/squish-sounds-effects",
+      "sourceDownload": "https://opengameart.org/sites/default/files/squish_01_0.mp3",
+      "sourceFile": "squish/squish_01_0.mp3",
+      "sourceDescription": "Wet squash/splat sound recordings; MP3",
+      "sourceCropSeconds": [
+        0.005562,
+        0.294833
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.289271,
+      "peak": 0.8900146484375,
+      "sha256": "28f2e9f167f5501671ef03c63e5026849a7cc567bc8f80ff632e8b54d63edd15"
+    },
+    {
+      "asset": "wet/squish_2.wav",
+      "author": "EZduzziteh",
+      "title": "Squish Sounds Effects",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/squish-sounds-effects",
+      "sourceDownload": "https://opengameart.org/sites/default/files/squish_02.mp3",
+      "sourceFile": "squish/squish_02.mp3",
+      "sourceDescription": "Wet squash/splat sound recordings; MP3",
+      "sourceCropSeconds": [
+        0.008667,
+        0.284646
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.275979,
+      "peak": 0.8900146484375,
+      "sha256": "2b1f506aa725adbd89dd709600758317f8d10f629160eff9c1002d735bc45d27"
+    },
+    {
+      "asset": "wet/squish_4.wav",
+      "author": "EZduzziteh",
+      "title": "Squish Sounds Effects",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/squish-sounds-effects",
+      "sourceDownload": "https://opengameart.org/sites/default/files/squish_04.mp3",
+      "sourceFile": "squish/squish_04.mp3",
+      "sourceDescription": "Wet squash/splat sound recordings; MP3",
+      "sourceCropSeconds": [
+        0.005104,
+        0.252646
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.247542,
+      "peak": 0.889984130859375,
+      "sha256": "07bc0fd14f2519b8e8560864318f024cdf4002c0e65d905f6ca160e2d9d73b41"
+    },
+    {
+      "asset": "wet/squish_5.wav",
+      "author": "EZduzziteh",
+      "title": "Squish Sounds Effects",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/squish-sounds-effects",
+      "sourceDownload": "https://opengameart.org/sites/default/files/squish_05.mp3",
+      "sourceFile": "squish/squish_05.mp3",
+      "sourceDescription": "Wet squash/splat sound recordings; MP3",
+      "sourceCropSeconds": [
+        0.003583,
+        0.298521
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.294938,
+      "peak": 0.8900146484375,
+      "sha256": "7cf8a395c1714d795e63c908979d50924fe29d60f25e521cd3b2ca251f7db16e"
+    },
+    {
+      "asset": "wet/splat.wav",
+      "author": "EZduzziteh",
+      "title": "Squish Sounds Effects",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/squish-sounds-effects",
+      "sourceDownload": "https://opengameart.org/sites/default/files/squishsplat_impact.mp3",
+      "sourceFile": "squish/squishsplat_impact.mp3",
+      "sourceDescription": "Wet squash/splat sound recordings; MP3",
+      "sourceCropSeconds": [
+        0.000896,
+        0.19475
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.193854,
+      "peak": 0.889984130859375,
+      "sha256": "15aabdf42303f98a9a3686746b87e12f64ed21ca68380399e52b72ecf7093fe7"
+    },
+    {
+      "asset": "break/deep_break_1.wav",
+      "author": "Zane Little Music",
+      "title": "Deep Bone Crack/Break SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/deep_breaks.zip",
+      "sourceFile": "breaks/deep_breaks/Deep Break 1.wav",
+      "sourceDescription": "Short cracking/breaking sound effects",
+      "sourceCropSeconds": [
+        0.008104,
+        0.689229
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.681125,
+      "peak": 0.8900146484375,
+      "sha256": "5376e388b3c3f89fb793a84da667ca1b514f22658fd4fd1a3a15c883555f166d"
+    },
+    {
+      "asset": "break/deep_break_3.wav",
+      "author": "Zane Little Music",
+      "title": "Deep Bone Crack/Break SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/deep_breaks.zip",
+      "sourceFile": "breaks/deep_breaks/Deep Break 3.wav",
+      "sourceDescription": "Short cracking/breaking sound effects",
+      "sourceCropSeconds": [
+        0.060521,
+        0.631313
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.570792,
+      "peak": 0.8900146484375,
+      "sha256": "193cce3e680fdef16afb8dcd0fee374da6ddfc62e23f15458a2e633f54028d04"
+    },
+    {
+      "asset": "break/deep_break_4.wav",
+      "author": "Zane Little Music",
+      "title": "Deep Bone Crack/Break SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/deep_breaks.zip",
+      "sourceFile": "breaks/deep_breaks/Deep Break 4.wav",
+      "sourceDescription": "Short cracking/breaking sound effects",
+      "sourceCropSeconds": [
+        0.003208,
+        0.778062
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.774854,
+      "peak": 0.8900146484375,
+      "sha256": "3c5c0567087bbd0d3beb91a03d63ffc4ba2d534b86d51c139b46ec2cbb453a61"
+    },
+    {
+      "asset": "break/deep_break_7.wav",
+      "author": "Zane Little Music",
+      "title": "Deep Bone Crack/Break SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/deep_breaks.zip",
+      "sourceFile": "breaks/deep_breaks/Deep Break 7.wav",
+      "sourceDescription": "Short cracking/breaking sound effects",
+      "sourceCropSeconds": [
+        0.062854,
+        0.653541
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.590688,
+      "peak": 0.8900146484375,
+      "sha256": "3e9abc4cd40409947047615cba1aa8332324f46eae578301f7acaad63611f2f8"
+    },
+    {
+      "asset": "break/deep_break_10.wav",
+      "author": "Zane Little Music",
+      "title": "Deep Bone Crack/Break SFX",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/deep-bone-crackbreak-sfx",
+      "sourceDownload": "https://opengameart.org/sites/default/files/deep_breaks.zip",
+      "sourceFile": "breaks/deep_breaks/Deep Break 10.wav",
+      "sourceDescription": "Short cracking/breaking sound effects",
+      "sourceCropSeconds": [
+        0.017958,
+        0.538104
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.520146,
+      "peak": 0.8900146484375,
+      "sha256": "4baaa334b9aa852fa4b60aa152051e8be24c8247010bb4d4697faef5f88deac8"
+    },
+    {
+      "asset": "steps/stone_l1.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL1.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.000562,
+        0.372937
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.372375,
+      "peak": 0.889984130859375,
+      "sha256": "e1bc5df29a58817ed86e60c1d0f5b1ff3c0a1c74b4161ce36b361c082e975bc1"
+    },
+    {
+      "asset": "steps/stone_l2.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.003458,
+        0.331646
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.328188,
+      "peak": 0.889984130859375,
+      "sha256": "825abf6a11b4866cb06f32041a36c88315b87b841a2c924c9e31c608cf64bc1b"
+    },
+    {
+      "asset": "steps/stone_l3.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneL3.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.001062,
+        0.330958
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.329896,
+      "peak": 0.889984130859375,
+      "sha256": "5928edfa9cf0fa2186d1fed73583eae8b276c0237a5cdfdff07d2f0ee4a23f1c"
+    },
+    {
+      "asset": "steps/stone_r1.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR1.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.000625,
+        0.356687
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.356063,
+      "peak": 0.889984130859375,
+      "sha256": "bce6fb1b445131f7081d1388c6ebae8c2e751855557666857d6e4665d5850ffe"
+    },
+    {
+      "asset": "steps/stone_r2.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR2.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.008708,
+        0.322645
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.313937,
+      "peak": 0.8900146484375,
+      "sha256": "012d0b880bf5a694a3084abe04cfb4dbc6ec4dd4efb9d7bd291d3e65a7b7a894"
+    },
+    {
+      "asset": "steps/stone_r3.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.003229,
+        0.342083
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.338854,
+      "peak": 0.889984130859375,
+      "sha256": "9dec9c2cc33986a337ef82915e3c834ed29383ec6a579ddbaa162e09b6fc3e94"
+    },
+    {
+      "asset": "steps_city/rubble_l1.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandL1.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.00175,
+        0.442542
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.440792,
+      "peak": 0.8900146484375,
+      "sha256": "30e71173104e00fc9722f09c8790db81da7a025e94dcaa960393ba9cea9d3ef7"
+    },
+    {
+      "asset": "steps_city/rubble_l2.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandL2.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.004271,
+        0.319584
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.315312,
+      "peak": 0.889984130859375,
+      "sha256": "edc2571ab3e70cdd7aaddf770d90a22ab048eae5d741239355fd048892cb69bd"
+    },
+    {
+      "asset": "steps_city/rubble_r1.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandR1.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.006479,
+        0.405792
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.399313,
+      "peak": 0.889984130859375,
+      "sha256": "f9c4e32de0589221722bc10468baba04850df51dde0b6a32b3f6828348d2dfd9"
+    },
+    {
+      "asset": "steps_city/rubble_r2.wav",
+      "author": "Fantozzi",
+      "title": "Fantozzi footsteps Grass/Sand and Stone",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantozzis-footsteps-grasssand-stone",
+      "sourceDownload": "https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z",
+      "sourceFile": "steps/Fantozzi-footsteps/Fantozzi-footsteps/flac/Fantozzi-SandR2.flac",
+      "sourceDescription": "Physical stone/sand footsteps; lossless FLAC",
+      "sourceCropSeconds": [
+        0.003771,
+        0.340167
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.336396,
+      "peak": 0.8900146484375,
+      "sha256": "27228a709796f097d5a4b44831439ad4a13b1dd6f14d424b8d3d9e135c659362"
+    },
+    {
+      "asset": "jump/leather_boot_jump_1.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/boots-leather-jump-01.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.030375,
+        0.246958
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.216583,
+      "peak": 0.889984130859375,
+      "sha256": "ce47ae594afdfab52931f447bd7958c750ee619fff810522026dcbfbbd7e0ffe",
+      "use": "Archive; superseded by jump_takeoff and jump_land; not loaded in gameplay"
+    },
+    {
+      "asset": "jump/leather_boot_jump_2.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/boots-leather-jump-02.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.018146,
+        0.367042
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.348896,
+      "peak": 0.889984130859375,
+      "sha256": "5b1d3c5ac4cb461a1ce6dc41ad5df9629cc9df98adedf4539fb31925fd5c40d7",
+      "use": "Archive; superseded by jump_takeoff and jump_land; not loaded in gameplay"
+    },
+    {
+      "asset": "jump/leather_boot_jump_3.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/boots-leather-jump-03.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.023562,
+        0.177687
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.154125,
+      "peak": 0.889984130859375,
+      "sha256": "59ee96bdb16a1ae2d7f4098a9e2498aeaa90c6275ee61bda07b3b53dab83045d",
+      "use": "Archive; superseded by jump_takeoff and jump_land; not loaded in gameplay"
+    },
+    {
+      "asset": "swish/air_knife_2.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.2.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.19675,
+        0.6
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.40325,
+      "peak": 0.8900146484375,
+      "sha256": "2e91a4665aff04f46dc778a6606f20d1fbbec99127751977bd658dd52e95fbfa"
+    },
+    {
+      "asset": "swish/air_knife_6.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.6.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.012875,
+        0.377312
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.364438,
+      "peak": 0.8900146484375,
+      "sha256": "7da62b0338dcd5235f1a00dca1a8d7752dd593559d74741c2526e5bb1525f0b3"
+    },
+    {
+      "asset": "swish/air_knife_10.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.10.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.192375,
+        0.600021
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.407646,
+      "peak": 0.8900146484375,
+      "sha256": "e20be711ae6c577e6d92c7e30c5ffff7db76a98ce0bf862f05a4b5bb2e6d2c5f"
+    },
+    {
+      "asset": "blade_swing/knife_cut_1.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.1.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.128292,
+        0.534792
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.4065,
+      "peak": 0.8900146484375,
+      "sha256": "7ed61a5434c229d839bb5b8899f0cb47670388d94d060331ffddcb7fb95c603e"
+    },
+    {
+      "asset": "blade_swing/knife_cut_3.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.3.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.033521,
+        0.428917
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.395396,
+      "peak": 0.889984130859375,
+      "sha256": "6b1ec4c275fe8024eaf2489c85d5c31dd64d1398510959f960ffa9d8d6d6fbd1"
+    },
+    {
+      "asset": "blade_swing/knife_cut_4.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.4.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.047062,
+        0.581104
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.534042,
+      "peak": 0.889984130859375,
+      "sha256": "f47830493b86d8bd255c218f84bd8703b803653b41bf0c31cc1d362648d9a24e"
+    },
+    {
+      "asset": "blade_swing/knife_cut_7.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "sourceFile": "swords/sword_-_starninjas_1/sword - StarNinjas/sword.7.ogg",
+      "sourceDescription": "Processed recordings of two physical knives",
+      "sourceCropSeconds": [
+        0.141896,
+        0.600688
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.458792,
+      "peak": 0.8900146484375,
+      "sha256": "79b0e20a9020c2ac9aa31489ae863ebcab2982599ddab979e642771e393e2bbc"
+    },
+    {
+      "asset": "blade_draw/knife_unsheathe_2.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/knife-unsheathe-02.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.050375,
+        0.417771
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.367396,
+      "peak": 0.8900146484375,
+      "sha256": "203491df46f5695c338d59bd2bc33915f73652279db762b25b1afe2a38fd45e0"
+    },
+    {
+      "asset": "blade_draw/knife_unsheathe_3.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/knife-unsheathe-03.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.037583,
+        0.58452
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.546937,
+      "peak": 0.889984130859375,
+      "sha256": "c5afe6b01be5b8cd2328fb975cd48669b24a24f7eb01225c91746509239ea351"
+    },
+    {
+      "asset": "blade_draw/knife_unsheathe_4.wav",
+      "author": "Jan Schupke / Vehicle",
+      "title": "Fantasy Weapons and Apparel SFX Library",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library",
+      "sourceDownload": "https://opengameart.org/sites/default/files/weapons-apparel.zip",
+      "sourceFile": "foley/weapons-apparel/sfx/knife-unsheathe-04.wav",
+      "sourceDescription": "Physical knife/leather/cloth recordings",
+      "sourceCropSeconds": [
+        0.021312,
+        0.378354
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.357042,
+      "peak": 0.889984130859375,
+      "sha256": "e309666264c08be0c6900f5cefd20a66da0ad850b2a4f9e126631c784e26978f"
+    },
+    {
+      "asset": "bell/blade_resonance_3.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip",
+      "sourceFile": "swords/sword_clash_-_starninjas_0/sword_clash.3.ogg",
+      "sourceDescription": "Processed recordings of physical knife clashes",
+      "sourceCropSeconds": [
+        0.106604,
+        0.610354
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.50375,
+      "peak": 0.889984130859375,
+      "sha256": "96cfb3138ebb260b0b24d8eeac67597bc9c8b39311039866ff18ccdfe117f736"
+    },
+    {
+      "asset": "bell/blade_resonance_8.wav",
+      "author": "StarNinjas",
+      "title": "20 Sword Sound Effects (Attacks and Clashes)",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+      "sourceDownload": "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip",
+      "sourceFile": "swords/sword_clash_-_starninjas_0/sword_clash.8.ogg",
+      "sourceDescription": "Processed recordings of physical knife clashes",
+      "sourceCropSeconds": [
+        0.144417,
+        0.358604
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization",
+      "durationSeconds": 0.214188,
+      "peak": 0.8900146484375,
+      "sha256": "62adf60a080942e04ea25ed3a80132752dc2e0cf67334341374a0593e9fb2654"
+    },
+    {
+      "asset": "ambience_wind/city_wind.wav",
+      "author": "Borgory",
+      "title": "Wind howling, Wind whispering, Wind whistles through my door",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Borgory/sounds/728737/",
+      "sourceDownload": "https://cdn.freesound.org/previews/728/728737_801011-hq.mp3",
+      "sourceFile": "freesound/wind.mp3",
+      "sourceDescription": "HQ MP3 preview; Zoom H5 physical wind recording",
+      "sourceCropSeconds": [
+        70,
+        88
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization; 0.75s seamless overlap-add (no boundary fade)",
+      "durationSeconds": 17.25,
+      "peak": 0.720001220703125,
+      "sha256": "60dcf634537e5a97ce335ae4e1ee86b3f8acf55a35de81ba2754d50bfc0d6347"
+    },
+    {
+      "asset": "ambience_fire/city_fire.wav",
+      "author": "kyles",
+      "title": "fire small campfire crackling short +air tone.flac",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/kyles/sounds/637523/",
+      "sourceDownload": "https://cdn.freesound.org/previews/637/637523_612689-hq.mp3",
+      "sourceFile": "freesound/fire.mp3",
+      "sourceDescription": "HQ MP3 preview; real campfire recording",
+      "sourceCropSeconds": [
+        10,
+        24
+      ],
+      "edits": "Float32 decode/downmix/EQ intermediate (no pre-normalization PCM clipping); 40 Hz high-pass; 16 kHz low-pass; 48 kHz mono; silence trim; DC removal; peak normalization; short boundary fades; one final PCM16 quantization; 0.75s seamless overlap-add (no boundary fade)",
+      "durationSeconds": 13.25,
+      "peak": 0.720001220703125,
+      "sha256": "5c50a4032e05eb7b86ff1a3ab01f644ecc6b03998e668d700d55a5fc6f77b3f0"
+    },
+    {
+      "author": "Federico_Casazza",
+      "title": "Coat Rustle",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+      "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+      "sourceFile": "movement_v7/cloth_rustle.mp3",
+      "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+      "asset": "jump_takeoff/boot_cloth_push_1.wav",
+      "sourceCropSeconds": [
+        0.34,
+        0.58
+      ],
+      "edits": "90 Hz high-pass / 7.5 kHz low-pass on fabric; 65 Hz high-pass / 4.5 kHz low-pass on sole; soft mixed toe push and clothing motion; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "layers": [
+        {
+          "author": "MentalSanityOff (OpenGameArt mirror submitted by qubodup)",
+          "title": "Jump Landing Sound",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/jump-landing-sound",
+          "sourceDownload": "https://opengameart.org/sites/default/files/jumpland.wav",
+          "sourceFile": "movement_v7/jump_land.wav",
+          "sourceDescription": "Original lossless WAV physical feet/body landing recording",
+          "sourceCropSeconds": [
+            0.055,
+            0.165
+          ],
+          "relativeGain": 0.55
+        }
+      ],
+      "durationSeconds": 0.239979,
+      "peak": 0.620025634765625,
+      "sha256": "755dd1acce38845709c1161ac385ca2c54298b0a8fe2e608a1a02abc28fd4063"
+    },
+    {
+      "author": "Federico_Casazza",
+      "title": "Coat Rustle",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+      "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+      "sourceFile": "movement_v7/cloth_rustle.mp3",
+      "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+      "asset": "jump_takeoff/boot_cloth_push_2.wav",
+      "sourceCropSeconds": [
+        1.78,
+        2.02
+      ],
+      "edits": "90 Hz high-pass / 7.5 kHz low-pass on fabric; 65 Hz high-pass / 4.5 kHz low-pass on sole; soft mixed toe push and clothing motion; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "layers": [
+        {
+          "author": "MentalSanityOff (OpenGameArt mirror submitted by qubodup)",
+          "title": "Jump Landing Sound",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/jump-landing-sound",
+          "sourceDownload": "https://opengameart.org/sites/default/files/jumpland.wav",
+          "sourceFile": "movement_v7/jump_land.wav",
+          "sourceDescription": "Original lossless WAV physical feet/body landing recording",
+          "sourceCropSeconds": [
+            0.055,
+            0.165
+          ],
+          "relativeGain": 0.55
+        }
+      ],
+      "durationSeconds": 0.24,
+      "peak": 0.620025634765625,
+      "sha256": "7783847d18f09060f5fb023351138280a882299a8eca884d1a837d9e9fd39ba0"
+    },
+    {
+      "author": "Federico_Casazza",
+      "title": "Coat Rustle",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+      "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+      "sourceFile": "movement_v7/cloth_rustle.mp3",
+      "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+      "asset": "jump_takeoff/boot_cloth_push_3.wav",
+      "sourceCropSeconds": [
+        3.34,
+        3.6
+      ],
+      "edits": "90 Hz high-pass / 7.5 kHz low-pass on fabric; 65 Hz high-pass / 4.5 kHz low-pass on sole; soft mixed toe push and clothing motion; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "layers": [
+        {
+          "author": "MentalSanityOff (OpenGameArt mirror submitted by qubodup)",
+          "title": "Jump Landing Sound",
+          "license": "CC0-1.0",
+          "sourcePage": "https://opengameart.org/content/jump-landing-sound",
+          "sourceDownload": "https://opengameart.org/sites/default/files/jumpland.wav",
+          "sourceFile": "movement_v7/jump_land.wav",
+          "sourceDescription": "Original lossless WAV physical feet/body landing recording",
+          "sourceCropSeconds": [
+            0.055,
+            0.165
+          ],
+          "relativeGain": 0.55
+        }
+      ],
+      "durationSeconds": 0.26,
+      "peak": 0.620025634765625,
+      "sha256": "1a7700d2f719d148e98dd0d456734b1a34d02e421d01e43e5ca2a407910babfe"
+    },
+    {
+      "author": "Federico_Casazza",
+      "title": "Coat Rustle",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+      "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+      "sourceFile": "movement_v7/cloth_rustle.mp3",
+      "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+      "asset": "jump_air/soft_air_push.wav",
+      "sourceCropSeconds": [
+        6.91,
+        7.13
+      ],
+      "edits": "Short fabric flex with a quiet, 2.4 kHz low-passed physical air accent; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "layers": [
+        {
+          "author": "JustInvoke",
+          "title": "Air Burst",
+          "license": "CC0-1.0",
+          "sourcePage": "https://freesound.org/people/JustInvoke/sounds/138477/",
+          "sourceDownload": "https://cdn.freesound.org/previews/138/138477_758593-hq.mp3",
+          "sourceFile": "movement_v7/air_burst.mp3",
+          "sourceDescription": "Physical air pressure burst next to microphone; public HQ MP3 preview; no blade or metal source",
+          "sourceCropSeconds": [
+            0.026,
+            0.17285416666666667
+          ],
+          "relativeGain": 0.42
+        }
+      ],
+      "durationSeconds": 0.22,
+      "peak": 0.579986572265625,
+      "sha256": "2bdf070622fc210e491ca2478d13a9e5d7b743120599b67b40bbe97fe4ee5c2e"
+    },
+    {
+      "author": "JustInvoke",
+      "title": "Air Burst",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/JustInvoke/sounds/138477/",
+      "sourceDownload": "https://cdn.freesound.org/previews/138/138477_758593-hq.mp3",
+      "sourceFile": "movement_v7/air_burst.mp3",
+      "sourceDescription": "Physical air pressure burst next to microphone; public HQ MP3 preview; no blade or metal source",
+      "asset": "dash_air/pressure_release.wav",
+      "sourceCropSeconds": [
+        0.025,
+        0.17285416666666667
+      ],
+      "edits": "180 Hz high-pass / 6.2 kHz low-pass; short broadband pressure release, no metal or blade layers; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "durationSeconds": 0.147854,
+      "peak": 0.75,
+      "sha256": "f7e284ebbf57c6d042c1c0df61ed984f71a0ffb42a6a85056948af1de930acab"
+    },
+    {
+      "author": "MentalSanityOff (OpenGameArt mirror submitted by qubodup)",
+      "title": "Jump Landing Sound",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/jump-landing-sound",
+      "sourceDownload": "https://opengameart.org/sites/default/files/jumpland.wav",
+      "sourceFile": "movement_v7/jump_land.wav",
+      "sourceDescription": "Original lossless WAV physical feet/body landing recording",
+      "asset": "jump_land/boot_land_1.wav",
+      "sourceCropSeconds": [
+        0.043,
+        0.40839583333333335
+      ],
+      "edits": "65 Hz high-pass / 4.5 kHz low-pass on sole; physical landing plus quiet fabric settle; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "layers": [
+        {
+          "author": "Federico_Casazza",
+          "title": "Coat Rustle",
+          "license": "CC0-1.0",
+          "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+          "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+          "sourceFile": "movement_v7/cloth_rustle.mp3",
+          "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+          "sourceCropSeconds": [
+            0.34,
+            0.68
+          ],
+          "relativeGain": 0.18
+        }
+      ],
+      "durationSeconds": 0.365396,
+      "peak": 0.70001220703125,
+      "sha256": "42d84ec5212d0c4ab73013ff9fabc51df702984d972ebffc1aa86cfa67389217"
+    },
+    {
+      "author": "MentalSanityOff (OpenGameArt mirror submitted by qubodup)",
+      "title": "Jump Landing Sound",
+      "license": "CC0-1.0",
+      "sourcePage": "https://opengameart.org/content/jump-landing-sound",
+      "sourceDownload": "https://opengameart.org/sites/default/files/jumpland.wav",
+      "sourceFile": "movement_v7/jump_land.wav",
+      "sourceDescription": "Original lossless WAV physical feet/body landing recording",
+      "asset": "jump_land/boot_land_2.wav",
+      "sourceCropSeconds": [
+        0.043,
+        0.40839583333333335
+      ],
+      "edits": "65 Hz high-pass / 4.5 kHz low-pass on sole; physical landing plus quiet fabric settle; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "layers": [
+        {
+          "author": "Federico_Casazza",
+          "title": "Coat Rustle",
+          "license": "CC0-1.0",
+          "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+          "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+          "sourceFile": "movement_v7/cloth_rustle.mp3",
+          "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+          "sourceCropSeconds": [
+            1.78,
+            2.12
+          ],
+          "relativeGain": 0.18
+        }
+      ],
+      "durationSeconds": 0.365396,
+      "peak": 0.70001220703125,
+      "sha256": "a67a19ada172ccd4cc317130fe2214b767593c7e7822152b660a83f93dea3b93"
+    },
+    {
+      "author": "Federico_Casazza",
+      "title": "Coat Rustle",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+      "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+      "sourceFile": "movement_v7/cloth_rustle.mp3",
+      "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+      "asset": "cloth_move/arm_fabric_1.wav",
+      "sourceCropSeconds": [
+        6.04,
+        6.28
+      ],
+      "edits": "90 Hz high-pass / 7.5 kHz low-pass; short hand/arm clothing movement, no blade source; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "durationSeconds": 0.24,
+      "peak": 0.59002685546875,
+      "sha256": "f22be2a62d961b359ce4430c6161315759c1c8dd27c8afd4e80c1d1d90e0ec04"
+    },
+    {
+      "author": "Federico_Casazza",
+      "title": "Coat Rustle",
+      "license": "CC0-1.0",
+      "sourcePage": "https://freesound.org/people/Federico_Casazza/sounds/538930/",
+      "sourceDownload": "https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3",
+      "sourceFile": "movement_v7/cloth_rustle.mp3",
+      "sourceDescription": "Physical clothing rustle, MixPre-6 recorder and Oktavia microphones; public HQ MP3 preview",
+      "asset": "cloth_move/arm_fabric_2.wav",
+      "sourceCropSeconds": [
+        8.39,
+        8.68
+      ],
+      "edits": "90 Hz high-pass / 7.5 kHz low-pass; short hand/arm clothing movement, no blade source; float32 processing; DC removal; gentle fades; peak normalization; one final 48 kHz mono PCM16 export",
+      "durationSeconds": 0.29,
+      "peak": 0.589996337890625,
+      "sha256": "71989157d8b4c7d91fbbc3502373f8eacd1f52cba82073202d0d20ab11ee4ede"
+    }
+  ],
+  "revisionLabel": "6.1 clean movement and source corrections"
+}

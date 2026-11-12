@@ -25,7 +25,15 @@ namespace IronPulse
 #if UNITY_EDITOR
         InputSettings.EditorInputBehaviorInPlayMode oldEditorInput;
 #endif
-        public void Run(string outputDirectory){output=outputDirectory;Directory.CreateDirectory(output);Application.logMessageReceived+=TrackRuntimeErrors;StartCoroutine(Check());}
+        string reportFileName;
+        public void Run(string outputDirectory,string reportName="iron-pulse-v5-validation.json")
+        {
+            output=outputDirectory;
+            reportFileName=reportName;
+            Directory.CreateDirectory(output);
+            Application.logMessageReceived+=TrackRuntimeErrors;
+            StartCoroutine(Check());
+        }
         void TrackRuntimeErrors(string message,string stack,LogType kind)
         {if(kind==LogType.Error||kind==LogType.Exception||kind==LogType.Assert){runtimeErrors++;if(firstRuntimeError==null)firstRuntimeError=message;}}
         void Record(string name,bool passed,string detail)
@@ -127,9 +135,15 @@ namespace IronPulse
             player.transform.rotation=Quaternion.identity;player.ResetAt(IPWorld.PlayerSpawn);yield return new WaitForSeconds(.4f);
             var dashTarget=Fixture(IPEnemyKind.Melee,player.transform.position+Vector3.forward*3.7f);
             player.TakeDamage(50,player.transform.position-Vector3.forward);float dashBefore=player.Health;
-            Keys(Key.W,Key.LeftShift);yield return new WaitForSeconds(.045f);Keys(Key.W,Key.LeftShift,Key.E);yield return new WaitForSeconds(.055f);Keys();
-            bool dashBegan=player.IsExecuting;yield return new WaitForSeconds(1.55f);
-            Record("E during directional dash",dashBegan&&player.LastExecutionStyle==IPExecutionStyle.DashThrust&&player.Health>=dashBefore+34,"style="+player.LastExecutionStyle+", health="+player.Health);
+            Keys(Key.W,Key.LeftShift);
+            float dashReadyDeadline=Time.realtimeSinceStartup+.14f;
+            while(!(player.IsDashing&&player.ExecutionCandidate==dashTarget)&&Time.realtimeSinceStartup<dashReadyDeadline)yield return null;
+            bool pressedDuringDash=player.IsDashing&&player.ExecutionCandidate==dashTarget;
+            Keys(Key.W,Key.LeftShift,Key.E);
+            float dashExecutionDeadline=Time.realtimeSinceStartup+.14f;
+            while(!player.IsExecuting&&Time.realtimeSinceStartup<dashExecutionDeadline)yield return null;
+            bool dashBegan=player.IsExecuting;Keys();yield return new WaitForSeconds(1.55f);
+            Record("E during directional dash",pressedDuringDash&&dashBegan&&player.LastExecutionStyle==IPExecutionStyle.DashThrust&&player.Health>=dashBefore+34,"pressed during dash="+pressedDuringDash+", style="+player.LastExecutionStyle+", health="+player.Health);
             if(dashTarget&&!dashTarget.IsDead)Destroy(dashTarget.gameObject);
             player.transform.rotation=Quaternion.identity;player.ResetAt(IPWorld.PlayerSpawn+Vector3.up*3.7f);
             var aerialTarget=Fixture(IPEnemyKind.Ranged,new Vector3(0,.08f,-16.5f));
@@ -143,9 +157,20 @@ namespace IronPulse
             yield return CheckExtraFinishers();
             yield return CheckSpecialCombat();
             IPAudio.Warmup();
-            var recordedClips=Resources.LoadAll<AudioClip>("Audio/IronPulse");bool recordedQuality=recordedClips.Length>=20;
+            var recordedClips=Resources.LoadAll<AudioClip>(IPAudio.LibraryResourcePath);bool recordedQuality=recordedClips.Length>=20;
             foreach(var clip in recordedClips)if(clip.frequency<44100||clip.samples<100)recordedQuality=false;
             Record("Recorded high quality audio library",recordedQuality&&IPAudio.MissingBankCount==0,"clips="+recordedClips.Length+", missing banks="+IPAudio.MissingBankCount);
+            string[] movementCues={"jump","doublejump","dash","land"};
+            string[] movementBanks={"jump_takeoff","jump_air","dash_air","jump_land"};
+            bool movementAudioClean=true;var movementRoutes=new System.Collections.Generic.List<string>();
+            for(int i=0;i<movementCues.Length;i++)
+            {
+                IPAudio.Play(movementCues[i],player.transform.position,.1f);var routed=IPAudio.LastCueBanks;
+                bool dedicated=System.Array.IndexOf(routed,movementBanks[i])>=0;
+                foreach(string bank in routed)if(bank.StartsWith("blade_")||bank=="swish"||bank=="bell")dedicated=false;
+                movementAudioClean&=dedicated;movementRoutes.Add(movementCues[i]+"="+string.Join("+",routed));
+            }
+            Record("Movement audio independent of blades",movementAudioClean,string.Join(", ",movementRoutes));
             bool loopingMusic=false;foreach(var source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))if(source.loop&&source.isPlaying)loopingMusic=true;
             Record("Background music removed",!loopingMusic,"looping sources="+loopingMusic);
             int lit=0,shadowed=0;foreach(var lamp in FindObjectsByType<Light>(FindObjectsSortMode.None)){if(lamp.enabled){lit++;if(lamp.shadows!=LightShadows.None)shadowed++;}}
@@ -166,7 +191,7 @@ namespace IronPulse
             Application.logMessageReceived-=TrackRuntimeErrors;
             RestoreDevices();
             var report=new Report{unity=Application.unityVersion,allPassed=checks.TrueForAll(e=>e.passed),averageFrameMilliseconds=frameSamples>0?frameSeconds/frameSamples*1000:0,sampledFrames=frameSamples,checks=checks.ToArray()};
-            Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"iron-pulse-v5-validation.json"),JsonUtility.ToJson(report,true));
+            File.WriteAllText(Path.Combine(output,reportFileName),JsonUtility.ToJson(report,true));
             game.ReturnToTitle();yield return null;yield return new WaitForEndOfFrame();
             ScreenCapture.CaptureScreenshot(Path.Combine(output,"iron-pulse-v5-title.png"));
             Debug.Log("IRON PULSE validation complete: "+report.allPassed+". Report: "+output);

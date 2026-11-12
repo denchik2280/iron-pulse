@@ -2,6 +2,7 @@ using System.IO;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.Build.Profile;
 using UnityEngine.Rendering;
 
 namespace IronPulse.Editor
@@ -9,6 +10,106 @@ namespace IronPulse.Editor
     public static class IPSceneBuilder
     {
         public const string ScenePath="Assets/IronPulse/Scenes/IronPulse_Arena.unity";
+        public const string CityScenePath="Assets/IronPulse/Scenes/IronPulse_InfectedCity.unity";
+
+        [MenuItem("Iron Pulse/Build Infected City")]
+        public static void BuildCity()
+        {
+            if(EditorApplication.isPlaying)throw new System.InvalidOperationException("Stop Play Mode before building the city.");
+            var current=EditorSceneManager.GetActiveScene();
+            if(current.isDirty)throw new System.InvalidOperationException("Save the current scene before building the city.");
+            Directory.CreateDirectory("Assets/IronPulse/Scenes");
+            Directory.CreateDirectory("Assets/IronPulse/CityMeshes");
+            Directory.CreateDirectory("Assets/IronPulse/CityMaterials");
+            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
+            var root=new GameObject("IRON PULSE // Infected city");
+            root.AddComponent<IPGame>().Level=IPLevelKind.InfectedCity;
+            var world=new GameObject("World");world.transform.SetParent(root.transform,false);IPInfectedCity.Build(world.transform);
+            IPGame.ConfigureAtmosphere(IPLevelKind.InfectedCity);IPCityEnvironment.Configure();
+            var camera=new GameObject("Infected City Preview Camera").AddComponent<Camera>();
+            camera.transform.position=IPInfectedCity.PlayerSpawn+Vector3.up*.7f;
+            camera.transform.rotation=Quaternion.Euler(1,0,0);camera.fieldOfView=92;IPGame.ConfigureCamera(camera);
+            PersistCityAssets(world.transform);
+            PersistVolumes("Assets/IronPulse/CityMaterials/InfectedCityAtmosphere.asset");
+            AssetDatabase.SaveAssets();
+            if(!EditorSceneManager.SaveScene(scene,CityScenePath))throw new System.IO.IOException("Could not save the infected city scene.");
+            EnsureBuildScenes();
+            Selection.activeGameObject=root;
+            Debug.Log("IRON PULSE infected city saved: "+world.GetComponentsInChildren<Renderer>().Length+" renderers. "+CityScenePath);
+        }
+
+        [MenuItem("Iron Pulse/Refresh Infected City Lighting")]
+        public static void RefreshCityLighting()
+        {
+            if(EditorApplication.isPlaying)return;
+            var scene=EditorSceneManager.GetActiveScene();
+            if(scene.path!=CityScenePath)
+            {
+                if(scene.isDirty)throw new System.InvalidOperationException("Save the current scene before opening the city.");
+                scene=EditorSceneManager.OpenScene(CityScenePath,OpenSceneMode.Single);
+            }
+            IPGame.ConfigureAtmosphere(IPLevelKind.InfectedCity);IPCityEnvironment.Configure();
+            PersistVolumes("Assets/IronPulse/CityMaterials/InfectedCityAtmosphere.asset");
+            AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+        }
+
+        static string SafeName(string name)
+        {
+            foreach(char invalid in Path.GetInvalidFileNameChars())name=name.Replace(invalid,'_');
+            return string.IsNullOrWhiteSpace(name)?"City asset":name;
+        }
+
+        static void PersistCityAssets(Transform world)
+        {
+            var meshes=new System.Collections.Generic.HashSet<Mesh>();
+            foreach(var filter in world.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var mesh=filter.sharedMesh;
+                if(mesh&&!AssetDatabase.Contains(mesh)&&meshes.Add(mesh))
+                    AssetDatabase.CreateAsset(mesh,AssetDatabase.GenerateUniqueAssetPath("Assets/IronPulse/CityMeshes/"+SafeName(mesh.name)+".asset"));
+                var collider=filter.GetComponent<MeshCollider>();if(collider)collider.sharedMesh=mesh;
+            }
+            foreach(var renderer in world.GetComponentsInChildren<Renderer>(true))
+                foreach(var material in renderer.sharedMaterials)
+                    if(material&&!AssetDatabase.Contains(material))
+                        AssetDatabase.CreateAsset(material,AssetDatabase.GenerateUniqueAssetPath("Assets/IronPulse/CityMaterials/"+SafeName(material.name)+".mat"));
+        }
+
+        static void PersistVolumes(string profilePath)
+        {
+            foreach(var volume in Object.FindObjectsByType<Volume>(FindObjectsSortMode.None))
+            {
+                if(!volume.sharedProfile)continue;
+                if(!AssetDatabase.Contains(volume.sharedProfile))
+                    AssetDatabase.CreateAsset(volume.sharedProfile,AssetDatabase.GenerateUniqueAssetPath(profilePath));
+                foreach(var component in volume.sharedProfile.components)
+                    if(component&&!AssetDatabase.Contains(component))AssetDatabase.AddObjectToAsset(component,volume.sharedProfile);
+                EditorUtility.SetDirty(volume.sharedProfile);
+            }
+        }
+
+        public static void EnsureBuildScenes()
+        {
+            var entries=new System.Collections.Generic.List<EditorBuildSettingsScene>{new EditorBuildSettingsScene(ScenePath,true)};
+            if(File.Exists(CityScenePath))entries.Add(new EditorBuildSettingsScene(CityScenePath,true));
+            var paths=new System.Collections.Generic.HashSet<string>();
+            foreach(var entry in entries)paths.Add(entry.path);
+            foreach(var previous in EditorBuildSettings.globalScenes)
+                if(previous!=null&&paths.Add(previous.path))entries.Add(previous);
+            foreach(var previous in EditorBuildSettings.scenes)
+                if(previous!=null&&paths.Add(previous.path))entries.Add(previous);
+            var scenes=entries.ToArray();
+            // Unity 6 can route .scenes to an active profile instead of ProjectSettings.
+            // Persist the global list too, so a fresh checkout can load both locations.
+            EditorBuildSettings.globalScenes=scenes;
+            var profile=BuildProfile.GetActiveBuildProfile();
+            if(profile&&profile.overrideGlobalScenes)
+            {
+                profile.scenes=scenes;
+                EditorUtility.SetDirty(profile);
+            }
+            AssetDatabase.SaveAssets();
+        }
         [MenuItem("Iron Pulse/Upgrade Arena Lighting")]
         public static void Upgrade()
         {
@@ -72,8 +173,9 @@ namespace IronPulse.Editor
                     EditorUtility.SetDirty(volume.sharedProfile);
                 }
             }
-            EditorSceneManager.SaveScene(scene,ScenePath);
-            EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
+            AssetDatabase.SaveAssets();
+            if(!EditorSceneManager.SaveScene(scene,ScenePath))throw new System.IO.IOException("Could not save the arena scene.");
+            EnsureBuildScenes();
             PlayerSettings.productName="IRON PULSE";PlayerSettings.companyName="Reactor Nine";
             AssetDatabase.SaveAssets();
             Selection.activeGameObject=root;

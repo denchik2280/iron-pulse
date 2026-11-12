@@ -1,0 +1,154 @@
+IRON PULSE - RECORDED SOUND LIBRARY / REVISION 6.1
+Updated 13 November 2026. 78 active clips across 26 banks. No music included.
+
+All current Revision6 audio sources are CC0 1.0 Universal.
+License: https://creativecommons.org/publicdomain/zero/1.0/
+The full license text is preserved in CC0-1.0.txt. CC-BY-3.0.txt and
+Shotgun-Original-Notice.txt record the superseded Tabasco shotgun license.
+Author credits and source notices follow.
+All 52 previous v4 recordings are replaced in gameplay, including weapons,
+footsteps, blades, mechanisms, armor/impact sounds and dash foley.
+Only Revision6 is loaded by IPAudio. Earlier assets remain outside this
+resource path as an unused archive; they are never selected or mixed.
+
+The following sounds are edited physical recordings and sound-design foley,
+not 8-bit oscillators. SampleEdits.json lists the exact downloaded file,
+crop times, author, source page, license and SHA-256 for every included clip.
+Freesound inputs are public HQ MP3 previews. They are not represented as
+lossless 24-bit originals; WAV conversion does not restore MP3 detail.
+Every exported asset is 48 kHz mono PCM16. Total WAV payload is about 5.4 MiB.
+
+FIREARMS
+1. C-V - .45 Auto Gunshots (Zoom recorder, actual .45 pistol at a range)
+https://freesound.org/people/C-V/sounds/835199/
+Source: https://cdn.freesound.org/previews/835/835199_8956746-hq.mp3
+CC0. Four independent pistol shots, short natural outdoor tails.
+
+2. Felix Blume - Rifle Gun Shot AK47. close recording in a shooting range.
+https://freesound.org/people/felix.blume/sounds/136399/
+Source: https://cdn.freesound.org/previews/136/136399_1661766-hq.mp3
+CC0. Schoeps CCM41/CCM8 microphones and Sound Devices 552/744T recorder.
+Four independent close AK47 reports, trimmed for automatic-fire cadence.
+
+3. areniporgen - Remington 870
+https://freesound.org/people/areniporgen/sounds/702672/
+Source: https://cdn.freesound.org/previews/702/702672_15072041-hq.mp3
+CC0. Close outdoor recording of a real Remington 870 report. Edited to
+a clean initial attack with its natural tail. Replaces the former Tabasco
+shotgun report. The recording serves as the primary break-action shot.
+
+4. moosegravy - Distant shotgun 1.wav
+https://freesound.org/people/moosegravy/sounds/431822/
+Source: https://cdn.freesound.org/previews/431/431822_6138164-hq.mp3
+CC0. RODE NTG-1 field recording. Quiet delayed outdoor report adds a short
+natural tail to the close shotgun shot, without artificial musical bass.
+
+WEAPON MECHANISMS AND BLADES
+5. SpringySpringo - Gun reload sounds
+https://opengameart.org/content/gun-reload-sounds
+CC0. assaultriflereload1_0.wav, gunreload1.wav, shotguncock_0.wav.
+Physical airsoft mechanism contacts sliced into unlock, insertion and lock
+foley. These short contacts support the break-action reload animation;
+a complete automatic-rifle or pump-action reload is never played.
+
+6. ken788 - Machine_Gun_Reload.wav
+https://freesound.org/people/ken788/sounds/386777/
+Source: https://cdn.freesound.org/previews/386/386777_5768130-hq.mp3
+CC0. Mechanical latch and cartridge-seat contacts, separately timed.
+
+7. StarNinjas - 20 Sword Sound Effects (Attacks and Clashes)
+https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+Archives: sword_-_starninjas_1.zip and sword_clash_-_starninjas_0.zip
+CC0. Physical knife recordings, processed by their author. Independent
+swings/cuts for katana attacks and clashes for the ready cue.
+
+8. Jan Schupke / Vehicle - Fantasy Weapons and Apparel SFX Library
+https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+Archive: https://opengameart.org/sites/default/files/weapons-apparel.zip
+CC0. Physical knife unsheathes, leather quiver squeezes and leather-boot
+jump foley. Used for blade draw and gripping. Boot jumps are retained in
+the unused jump bank, superseded by the four movement banks below.
+
+IMPACTS AND CYBORG DAMAGE
+9. Iwan 'qubodup' Gabovitch - Impact
+https://opengameart.org/content/impact
+Archive: https://opengameart.org/sites/default/files/qubodupImpact.7z
+CC0. Lossless meat, stone and metal impact files. Solid fist/body contacts
+and a dense armor layer; no previous Kenney impact recording is retained.
+
+10. rubberduck - 100 CC0 metal and wood SFX
+https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Archive: https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip
+CC0. Metal hits, sheet flexing and falling metal. Layered with fist, crack
+and wet contacts for cyborg damage, armor separation and finishing blows.
+
+11. EZduzziteh - Squish Sounds Effects
+https://opengameart.org/content/squish-sounds-effects
+CC0. squish_01_0.mp3, squish_02.mp3, squish_04.mp3, squish_05.mp3,
+squishsplat_impact.mp3. Short wet squash/splat layers for enemy damage.
+
+12. Zane Little Music - Deep Bone Crack/Break SFX
+https://opengameart.org/content/deep-bone-crackbreak-sfx
+Archive: https://opengameart.org/sites/default/files/deep_breaks.zip
+CC0. Deep Break 1, 3, 4, 7 and 10. Short cracking/breaking foley for
+separation and crushing accents in cyborg finishers.
+
+MOVEMENT AND CITY ENVIRONMENT
+13. Fantozzi - Fantozzi's Footsteps (Grass/Sand & Stone)
+https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+Archive: https://opengameart.org/sites/default/files/Fantozzi-footsteps.7z
+CC0. Six lossless Stone L/R steps for the foundry. Four Sand L/R steps
+provide softer debris/grit contacts in the infected city.
+
+14. Borgory - Wind howling, Wind whispering, Wind whistles through my door
+https://freesound.org/people/Borgory/sounds/728737/
+Source: https://cdn.freesound.org/previews/728/728737_801011-hq.mp3
+CC0. Physical wind recorded on a Zoom H5. Quiet 17.25 s seamless city bed.
+
+15. kyles - fire small campfire crackling short +air tone.flac
+https://freesound.org/people/kyles/sounds/637523/
+Source: https://cdn.freesound.org/previews/637/637523_612689-hq.mp3
+CC0. Actual small campfire recording. Quiet 13.25 s seamless city bed.
+
+16. MentalSanityOff - Jump Landing Sound (mirrored by qubodup)
+https://opengameart.org/content/jump-landing-sound
+Source: https://opengameart.org/sites/default/files/jumpland.wav
+CC0. Physical foot contact, from the original lossless WAV. Short cuts
+layered with cloth define the takeoff and landing independently.
+
+17. Federico_Casazza - Coat Rustle
+https://freesound.org/people/Federico_Casazza/sounds/538930/
+Source: https://cdn.freesound.org/previews/538/538930_2549389-hq.mp3
+CC0. Fabric recorded on a MixPre-6 with Oktavia microphones. Selected
+short flexes for takeoff, air jump, landing and hand motion.
+
+18. JustInvoke - Air Burst
+https://freesound.org/people/JustInvoke/sounds/138477/
+Source: https://cdn.freesound.org/previews/138/138477_758593-hq.mp3
+CC0. Brief recorded air pressure burst. The dash uses the broad pressure
+release, while the air jump is mostly fabric with a quiet low-passed air
+accent. Sword banks are reserved for weapon actions.
+
+EDITS AND PLAYBACK
+Float32 source decode, mono downmix, resampling and filtering preserve
+transient peaks until final normalization. Trimmed crops align mechanical
+contacts and replace a pistol crop that previously captured background
+noise. DC removal and smooth boundaries precede the only PCM16 conversion.
+Wind/fire loops use a 0.75 s overlap-add seam. Runtime variation stays near
+the recorded pitch.
+Player weapon/hand foley is dry and local. Enemy contacts are spatialized.
+Wind/fire are explicitly named 'Environment ambience', quiet, scene-local,
+and enabled only for the infected city. No music or synthesized fallback.
+
+ADDITIONAL LIBRARIES RESEARCHED
+GameSounds.xyz: https://gamesounds.xyz/
+Its catalogue includes Kenney and Sonniss mirrors. The old Kenney sources
+were intentionally replaced. No new files from this mirror were imported.
+
+Sonniss GDC bundle: https://sonniss.com/gameaudiogdc
+License: https://sonniss.com/gdc-bundle-license/
+The license does not allow editable standalone sound redistribution in this
+public Unity repository, so no Sonniss files were imported.
+
+Freesound and OpenGameArt sources above declare CC0, which allows the
+edited clips to be redistributed in this public project.

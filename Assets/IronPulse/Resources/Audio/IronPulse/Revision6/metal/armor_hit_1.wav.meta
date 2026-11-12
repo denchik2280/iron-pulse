@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 036082ef42a385f429f0a80bb6a9f101
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 48000
+    compressionFormat: 0
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 1
+  platformSettingOverrides: {}
+  forceToMono: 0
+  normalize: 0
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData: Revision 6 licensed field recordings; see AudioSources.txt
+  assetBundleName: 
+  assetBundleVariant: 

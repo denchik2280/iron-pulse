@@ -23,7 +23,10 @@ namespace IronPulse.Editor
         sealed class Request
         {
             public string outputDirectory;
-            public string reportFileName = "iron-pulse-v5-validation.json";
+            public string mode = "gameplay";
+            public string scenePath;
+            public bool buildCity;
+            public string reportFileName;
             public float timeoutSeconds = 180f;
             public bool leavePlayModeRunning;
         }
@@ -52,6 +55,13 @@ namespace IronPulse.Editor
             public string completedUtc;
         }
 
+        [Serializable]
+        sealed class ReportEnvelope
+        {
+            public bool allPassed;
+            public IPSmokeTest.Entry[] checks;
+        }
+
         static IPValidationRunner()
         {
             EditorApplication.update -= Tick;
@@ -64,6 +74,12 @@ namespace IronPulse.Editor
         public static void RunFromMenu()
         {
             Queue(ReadRequest() ?? new Request());
+        }
+
+        [MenuItem("Iron Pulse/Run Infected City Validation")]
+        public static void RunCityFromMenu()
+        {
+            Queue(new Request { mode = "city", buildCity = !File.Exists(IPSceneBuilder.CityScenePath) });
         }
 
         // Also usable with -executeMethod in a normal, non-batch Editor launch.
@@ -100,7 +116,18 @@ namespace IronPulse.Editor
             request.outputDirectory = string.IsNullOrWhiteSpace(request.outputDirectory)
                 ? Path.Combine(ProjectRoot, "Temp", "IronPulseValidation")
                 : Path.GetFullPath(request.outputDirectory);
-            if (string.IsNullOrWhiteSpace(request.reportFileName)) request.reportFileName = "iron-pulse-v5-validation.json";
+            request.mode = string.IsNullOrWhiteSpace(request.mode) ? "gameplay" : request.mode.ToLowerInvariant();
+            if (request.mode != "gameplay" && request.mode != "city")
+                throw new InvalidDataException("Validation mode must be 'gameplay' or 'city'.");
+            string expectedScene = request.mode == "city" ? IPSceneBuilder.CityScenePath : IPSceneBuilder.ScenePath;
+            if (string.IsNullOrWhiteSpace(request.scenePath)) request.scenePath = expectedScene;
+            request.scenePath = request.scenePath.Replace('\\', '/');
+            if (request.scenePath != IPSceneBuilder.ScenePath && request.scenePath != IPSceneBuilder.CityScenePath)
+                throw new InvalidDataException("Only the saved Iron Pulse arena and infected-city scenes can be validated.");
+            if (request.scenePath != expectedScene)
+                throw new InvalidDataException("The requested scene does not match the validation mode.");
+            if (string.IsNullOrWhiteSpace(request.reportFileName))
+                request.reportFileName = request.mode == "city" ? "iron-pulse-city-validation.json" : "iron-pulse-v5-validation.json";
             if (Path.GetFileName(request.reportFileName) != request.reportFileName || !request.reportFileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidDataException("The report file name must be a JSON file name without directories.");
             request.timeoutSeconds = Mathf.Clamp(request.timeoutSeconds, 60f, 600f);
@@ -109,7 +136,7 @@ namespace IronPulse.Editor
             var state = new RunState
             {
                 request = request,
-                phase = "Queued",
+                phase = "AwaitEdit",
                 wasPlaying = EditorApplication.isPlaying,
                 wasPaused = EditorApplication.isPaused,
                 startedUtcTicks = now,
@@ -142,13 +169,30 @@ namespace IronPulse.Editor
                     Finish(state, false, 0, "Timed out waiting for gameplay validation to finish.");
                     return;
                 }
-                if (state.phase == "Queued")
+                if (state.phase == "AwaitEdit")
                 {
-                    if (EditorSceneManager.GetActiveScene().path != IPSceneBuilder.ScenePath)
+                    if (EditorApplication.isPlaying)
+                    {
+                        EditorApplication.isPlaying = false;
+                        return;
+                    }
+                    if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+                    state.phase = "PrepareScene";
+                    Save(state);
+                }
+                if (state.phase == "PrepareScene")
+                {
+                    if (state.request.buildCity)
+                    {
+                        state.request.buildCity = false;
+                        Save(state);
+                        IPSceneBuilder.BuildCity();
+                    }
+                    if (EditorSceneManager.GetActiveScene().path != state.request.scenePath)
                     {
                         if (EditorApplication.isPlaying || EditorSceneManager.GetActiveScene().isDirty)
-                            throw new InvalidOperationException("Open the arena scene and save other scene changes before validation.");
-                        EditorSceneManager.OpenScene(IPSceneBuilder.ScenePath, OpenSceneMode.Single);
+                            throw new InvalidOperationException("Save scene changes before gameplay validation switches locations.");
+                        EditorSceneManager.OpenScene(state.request.scenePath, OpenSceneMode.Single);
                     }
                     state.phase = "AwaitPlay";
                     Save(state); // SessionState survives the Play Mode domain reload.
@@ -160,20 +204,22 @@ namespace IronPulse.Editor
                 if (state.phase == "AwaitPlay")
                 {
                     if (!EditorApplication.isPlaying || IPGame.Instance == null || IPGame.Instance.Player == null) return;
-                    if (UnityEngine.Object.FindFirstObjectByType<IPSmokeTest>() != null)
+                    if (HasTestHelper())
                         throw new InvalidOperationException("Another gameplay smoke test is already running.");
                     state.startedUtcTicks = DateTime.UtcNow.Ticks;
                     state.phase = "Running";
                     Save(state);
                     WriteStatus(state, "Running", false, 0, "Gameplay validation running.");
-                    IPGame.Instance.gameObject.AddComponent<IPSmokeTest>().Run(state.request.outputDirectory);
+                    if (state.request.mode == "city")
+                        new GameObject("City validation").AddComponent<IPCitySmokeTest>().Run(state.request.outputDirectory,state.request.reportFileName);
+                    else IPGame.Instance.gameObject.AddComponent<IPSmokeTest>().Run(state.request.outputDirectory,state.request.reportFileName);
                     return;
                 }
                 if (!EditorApplication.isPlaying)
                     throw new InvalidOperationException("Play Mode stopped before validation completed.");
                 string reportPath = Path.Combine(state.request.outputDirectory, state.request.reportFileName);
                 bool freshReport = File.Exists(reportPath) && File.GetLastWriteTimeUtc(reportPath).Ticks >= state.startedUtcTicks;
-                if (state.phase == "Running" && freshReport && UnityEngine.Object.FindFirstObjectByType<IPSmokeTest>() == null)
+                if (state.phase == "Running" && freshReport && !HasTestHelper())
                 {
                     // Let the last end-of-frame screenshot finish before restoring Editor state.
                     state.phase = "AwaitFinish";
@@ -182,7 +228,7 @@ namespace IronPulse.Editor
                 }
                 if (state.phase == "AwaitFinish" && DateTime.UtcNow.Ticks >= state.finishAfterUtcTicks)
                 {
-                    var report = JsonUtility.FromJson<IPSmokeTest.Report>(File.ReadAllText(reportPath));
+                    var report = JsonUtility.FromJson<ReportEnvelope>(File.ReadAllText(reportPath));
                     if (report == null || report.checks == null) throw new InvalidDataException("Gameplay report is incomplete.");
                     Finish(state, report.allPassed, report.checks.Length, report.allPassed ? "All gameplay checks passed." : "One or more gameplay checks failed; inspect the report.");
                 }
@@ -198,6 +244,9 @@ namespace IronPulse.Editor
             }
         }
 
+        static bool HasTestHelper()
+            => UnityEngine.Object.FindFirstObjectByType<IPSmokeTest>() != null || UnityEngine.Object.FindFirstObjectByType<IPCitySmokeTest>() != null;
+
         static void Finish(RunState state, bool passed, int count, string message)
         {
             SessionState.EraseString(StateKey);
@@ -206,6 +255,8 @@ namespace IronPulse.Editor
             {
                 var helper = UnityEngine.Object.FindFirstObjectByType<IPSmokeTest>();
                 if (helper != null) UnityEngine.Object.DestroyImmediate(helper);
+                var cityHelper = UnityEngine.Object.FindFirstObjectByType<IPCitySmokeTest>();
+                if (cityHelper != null) UnityEngine.Object.DestroyImmediate(cityHelper.gameObject);
                 Debug.LogWarning("IRON PULSE validation failed: " + message);
             }
             else Debug.Log("IRON PULSE validation passed: " + count + " checks.");

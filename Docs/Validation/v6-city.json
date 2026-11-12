@@ -1,0 +1,109 @@
+{
+    "game": "IRON PULSE",
+    "unity": "6000.0.37f1",
+    "allPassed": true,
+    "averageFrameMilliseconds": 23.040599822998048,
+    "sampledFrames": 2334,
+    "checks": [
+        {
+            "name": "Dedicated city scene",
+            "passed": true,
+            "detail": "level=InfectedCity"
+        },
+        {
+            "name": "Both locations available",
+            "passed": true,
+            "detail": "build settings contain both locations"
+        },
+        {
+            "name": "City player spawn",
+            "passed": true,
+            "detail": "spawn=(0.00, 1.00, -36.00)"
+        },
+        {
+            "name": "City enemies navigate streets",
+            "passed": true,
+            "detail": "moving enemies=8 / 8"
+        },
+        {
+            "name": "Enemy spawn floors",
+            "passed": true,
+            "detail": "supported=8"
+        },
+        {
+            "name": "Enemy spawn clearance",
+            "passed": true,
+            "detail": "clear=8"
+        },
+        {
+            "name": "Traversal surfaces and raised deck",
+            "passed": true,
+            "detail": "elevated samples=2"
+        },
+        {
+            "name": "Playable ground loop",
+            "passed": true,
+            "detail": "seconds=12,5, finish=(-0.05, 0.03, -34.96)"
+        },
+        {
+            "name": "Parking ramp and upper route",
+            "passed": true,
+            "detail": "finish=(-16.00, 3.54, -0.21)"
+        },
+        {
+            "name": "Double dash on city avenue",
+            "passed": true,
+            "detail": "dash count=2, position=(0.00, 0.03, -23.69)"
+        },
+        {
+            "name": "Double jump in city",
+            "passed": true,
+            "detail": "rise=3,20"
+        },
+        {
+            "name": "City glory kill and healing",
+            "passed": true,
+            "detail": "health=97, executions=1"
+        },
+        {
+            "name": "City physical lighting",
+            "passed": true,
+            "detail": "lights=16, shadow lights=4"
+        },
+        {
+            "name": "Replacement SFX available",
+            "passed": true,
+            "detail": "clips=81, missing banks=0"
+        },
+        {
+            "name": "Recorded audio played in city",
+            "passed": true,
+            "detail": "events=77"
+        },
+        {
+            "name": "Environmental recordings without music",
+            "passed": true,
+            "detail": "environment sources=2, music=False"
+        },
+        {
+            "name": "Tab returns to Furnace",
+            "passed": true,
+            "detail": "active scene=IronPulse_Arena"
+        },
+        {
+            "name": "Mute preserved between locations",
+            "passed": true,
+            "detail": "muted=True"
+        },
+        {
+            "name": "Tab reopens city",
+            "passed": true,
+            "detail": "active scene=IronPulse_InfectedCity"
+        },
+        {
+            "name": "No city runtime errors",
+            "passed": true,
+            "detail": "No errors, exceptions or assertions"
+        }
+    ]
+}
