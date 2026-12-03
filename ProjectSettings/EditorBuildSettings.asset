@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/IronPulse/Scenes/IronPulse_NeonGrid.unity
+    guid: 64861f85b0842794ea238040adc1bc15
+  - enabled: 1
     path: Assets/IronPulse/Scenes/IronPulse_Arena.unity
     guid: 63dcc1ea2c554f34b965589b8e24e6e1
   - enabled: 1

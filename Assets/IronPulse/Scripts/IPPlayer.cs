@@ -8,6 +8,8 @@ namespace IronPulse
   public Camera ViewCamera { get; private set; }
   public IPViewWeapon Weapon { get; private set; }
   public float Health { get; private set; } = 100f;
+  public float LookSensitivity { get; set; } = 1f;
+  public float BaseFieldOfView { get; set; } = 94f;
   public bool IsDead => Health <= 0f;
   public bool IsExecuting { get; private set; }
   public IPExecutionStyle CurrentExecutionStyle { get; private set; }
@@ -83,7 +85,7 @@ namespace IronPulse
    }
    bool hasControl = Cursor.lockState == CursorLockMode.Locked;
    mouseDelta = hasControl && mouse != null ? mouse.delta.ReadValue() : Vector2.zero;
-   yaw += mouseDelta.x * .105f; pitch = Mathf.Clamp(pitch - mouseDelta.y * .105f, -86f, 86f); transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+   yaw += mouseDelta.x * .105f * LookSensitivity; pitch = Mathf.Clamp(pitch - mouseDelta.y * .105f * LookSensitivity, -86f, 86f); transform.rotation = Quaternion.Euler(0f, yaw, 0f);
    Vector2 input = Vector2.zero;
    if (keyboard != null && hasControl)
    {
@@ -126,7 +128,11 @@ namespace IronPulse
    int steps = Mathf.Clamp(Mathf.CeilToInt(dt / .025f), 1, 12);
    for (int step = 0; step < steps; step++) collision |= controller.Move((horizontalVelocity + Vector3.up * verticalVelocity) * (dt / steps));
    if ((collision & CollisionFlags.Above) != 0 && verticalVelocity > 0f) verticalVelocity = 0f;
-   if (transform.position.y < -24f) ResetAt(spawnPoint);
+   if (transform.position.y < -24f)
+   {
+    if (IPGame.Instance && IPGame.Instance.GridArena) { FallIntoVoid(); return; }
+    ResetAt(spawnPoint);
+   }
    UpdateSpecialAttack(dt);ApplySpecialMotion(dt);
    float movement = Mathf.Clamp01(new Vector2(horizontalVelocity.x, horizontalVelocity.z).magnitude / Speed);
    UpdateCamera(dt, movement, input.x); Weapon.Tick(dt, mouseDelta, movement, grounded, dashRemaining > 0f);
@@ -169,7 +175,7 @@ namespace IronPulse
    Vector3 noise = new Vector3(Mathf.PerlinNoise(Time.time * 19f, 1.3f) - .5f, Mathf.PerlinNoise(9.4f, Time.time * 23f) - .5f, 0f) * Mathf.Min(trauma, .8f) * .052f;
    ViewCamera.transform.localPosition = new Vector3(side, EyeHeight + bob + landingKick, -shotPush) + noise;
    ViewCamera.transform.localRotation = Quaternion.Euler(pitch - recoil, shotLateral * .36f, cameraRoll + damageLean + shotLateral);
-   float targetFov = 94f + movement * 4f + (dashRemaining > 0f ? 13f : 0f) + recoil * .55f;
+   float targetFov = BaseFieldOfView + movement * 4f + (dashRemaining > 0f ? 13f : 0f) + recoil * .55f;
    targetFov+=SpecialFovOffset();
    ViewCamera.fieldOfView = Mathf.Lerp(ViewCamera.fieldOfView, targetFov, 1f - Mathf.Exp(-dt * 9f));
    ApplySpecialCamera();
@@ -391,19 +397,23 @@ namespace IronPulse
    }
   }
 
-  public void ResetAt(Vector3 spawn)
+  internal void FallIntoVoid() { Health = 0f; }
+
+  public void ResetAt(Vector3 spawn, bool preserveRun = false)
   {
-   ResetSpecialCombat();
+   if (preserveRun) { CancelSpecialAttack(); specialRecovery = 0f; }
+   else ResetSpecialCombat();
    if (executionTarget != null && !executionTarget.IsDead) executionTarget.CancelExecution();
    spawnPoint = spawn; if (controller != null) controller.enabled = false;
    transform.position = spawn; Health = 100f; horizontalVelocity = Vector3.zero; verticalVelocity = 0f;
    pitch = 0f; yaw = transform.eulerAngles.y; dashRemaining = dashCooldown = dashRetriggerDelay = 0f;DashCharges=MaxDashCharges;DashesPerformed=0;trauma = recoil = DamageFlash = 0f;
    IsExecuting = false; executionTime = executionHitStop = 0f; CurrentExecutionStyle = IPExecutionStyle.Frontal;
    cameraRoll = landingKick = damageLean = shotLateral = shotPush = hitProtection = coyoteTime = jumpBuffer = candidateTimer = HitConfirm = 0f; grounded = wasGrounded = false;
-   if (ViewCamera != null) { ViewCamera.transform.localPosition = Vector3.up * EyeHeight; ViewCamera.transform.localRotation = Quaternion.identity; ViewCamera.fieldOfView = 94f; }
-   executionTarget = ExecutionCandidate = null; JumpsRemaining = 2; ExecutionCount = 0;
+   if (ViewCamera != null) { ViewCamera.transform.localPosition = Vector3.up * EyeHeight; ViewCamera.transform.localRotation = Quaternion.identity; ViewCamera.fieldOfView = BaseFieldOfView; }
+   executionTarget = ExecutionCandidate = null; JumpsRemaining = 2;
+   if (!preserveRun) ExecutionCount = 0;
    if (controller != null) controller.enabled = true;
-   if (Weapon != null) { Weapon.EndExecution(); Weapon.ResetAmmo(); }
+   if (Weapon != null) { Weapon.EndExecution(); Weapon.ResetAmmo(preserveRun); }
    Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
   }
  }

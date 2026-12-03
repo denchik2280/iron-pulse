@@ -16,12 +16,15 @@ namespace IronPulse
         static bool sharedMuted;
         public IPLevelKind Level = IPLevelKind.Furnace;
         public bool IsCity => Level == IPLevelKind.InfectedCity;
-        public Vector3 PlayerSpawn => IsCity ? IPInfectedCity.PlayerSpawn : IPWorld.PlayerSpawn;
-        public string LocationName => IsCity ? "INFECTED CITY" : "THE FURNACE";
+        public IPGridArena GridArena { get; private set; }
+        IPGridRun gridRun;
+        IPGridMenu gridMenu;
+        public Vector3 PlayerSpawn => GridArena ? GridArena.Entry : IsCity ? IPInfectedCity.PlayerSpawn : IPWorld.PlayerSpawn;
+        public string LocationName => GridArena ? GridArena.Layout.Name : IsCity ? "INFECTED CITY" : "THE FURNACE";
         public const string FurnaceSceneName = "IronPulse_Arena";
         public const string CitySceneName = "IronPulse_InfectedCity";
         public IPPlayer Player { get; private set; }
-        public int Wave { get; private set; }
+        public int Wave { get; internal set; }
         public int Kills { get; private set; }
         public int Executions { get; private set; }
         public int Score { get; private set; }
@@ -46,11 +49,20 @@ namespace IronPulse
             Instance=this; Time.timeScale=1; IsPaused=false;
             Muted=sharedMuted;AudioListener.volume=Muted?0f:1f;
             Application.targetFrameRate=120; Application.runInBackground=true; QualitySettings.vSyncCount=0;
-            if(!transform.Find("World"))
-            { var world=new GameObject("World"); world.transform.SetParent(transform);if(IsCity)IPInfectedCity.Build(world.transform);else IPWorld.Build(world.transform); }
-            if(!IsCity)IPWorld.AddDetail(transform.Find("World"));
-            ConfigureAtmosphere(Level);
-            if(IsCity)IPCityEnvironment.Configure();else IPEnvironment.Configure();
+            if (Level == IPLevelKind.NeonGrid)
+            {
+                GridArena = GetComponent<IPGridArena>();
+                GridArena.Show(0);
+                gridRun = new IPGridRun(this, GridArena);
+            }
+            else
+            {
+                if(!transform.Find("World"))
+                { var world=new GameObject("World"); world.transform.SetParent(transform);if(IsCity)IPInfectedCity.Build(world.transform);else IPWorld.Build(world.transform); }
+                if(!IsCity)IPWorld.AddDetail(transform.Find("World"));
+                ConfigureAtmosphere(Level);
+                if(IsCity)IPCityEnvironment.Configure();else IPEnvironment.Configure();
+            }
             IPAudio.Warmup();
             var player=new GameObject("Player // R-09"); Player=player.AddComponent<IPPlayer>(); Player.Initialize(PlayerSpawn);
             IPAudio.SetEnvironment(IsCity);
@@ -60,7 +72,12 @@ namespace IronPulse
             foreach(var listener in FindObjectsByType<AudioListener>(FindObjectsSortMode.None))
                 if(listener.gameObject!=Player.ViewCamera.gameObject) listener.enabled=false;
             if(!Player.ViewCamera.GetComponent<AudioListener>())Player.ViewCamera.gameObject.AddComponent<AudioListener>();
-            SpawnWave();
+            if (GridArena)
+            {
+                gridMenu = new IPGridMenu(this, GridArena, gridRun);
+                ShowOverview(true);
+            }
+            else SpawnWave();
             SetPause(true);
         }
 
@@ -94,11 +111,19 @@ namespace IronPulse
         void Update()
         {
             var k=Keyboard.current; var mouse=Mouse.current;
-            if(k!=null&&k.tabKey.wasPressedThisFrame&&(!HasBegun||IsPaused||Player.IsDead)){SwitchLocation();return;}
+            if (GridArena)
+            {
+                if (HasBegun && Player.transform.position.y < -12f) Player.FallIntoVoid();
+                if (HasBegun && Player.IsDead && !gridMenu.ShowingResult)
+                { SetPause(true); gridMenu.ShowResult(); }
+                gridMenu.Shortcuts(k);
+                if (gridMenu.Visible) { gridMenu.HandleInput(k,mouse); return; }
+            }
+            else if(k!=null&&k.tabKey.wasPressedThisFrame&&(!HasBegun||IsPaused||Player.IsDead)){SwitchLocation();return;}
             shotFlash=Mathf.MoveTowards(shotFlash,0,Time.unscaledDeltaTime*12);
             reticleImpulse=Mathf.Lerp(reticleImpulse,0,1-Mathf.Exp(-Time.unscaledDeltaTime*15));
-            if(k!=null && k.mKey.wasPressedThisFrame) { Muted=!Muted;sharedMuted=Muted; AudioListener.volume=Muted?0:1; }
-            if(k!=null && k.f2Key.wasPressedThisFrame) { pixelHeight=pixelHeight==1080?1440:pixelHeight==1440?720:1080; RebuildPixels(); }
+            if(!GridArena && k!=null && k.mKey.wasPressedThisFrame) { Muted=!Muted;sharedMuted=Muted; AudioListener.volume=Muted?0:1; }
+            if(!GridArena && k!=null && k.f2Key.wasPressedThisFrame) { pixelHeight=pixelHeight==1080?1440:pixelHeight==1440?720:1080; RebuildPixels(); }
             if(!HasBegun)
             {
                 if((k!=null&&k.enterKey.wasPressedThisFrame)||(mouse!=null&&mouse.leftButton.wasPressedThisFrame))
@@ -112,32 +137,92 @@ namespace IronPulse
             { if(k!=null&&k.enterKey.wasPressedThisFrame)SetPause(false); return; }
             elapsed+=Time.deltaTime;
             if(Combo>0&&Time.time-comboAt>5f) {Combo=0;styleAction="KEEP MOVING";}
-            if(nextWaveAt>0 && Time.time>=nextWaveAt) { nextWaveAt=-1;SpawnWave(); }
+            if (GridArena) gridRun.Tick(Time.deltaTime);
+            else if(nextWaveAt>0 && Time.time>=nextWaveAt) { nextWaveAt=-1;SpawnWave(); }
             if(Player.Health<hurtLastHealth)damageFade=.5f;
             hurtLastHealth=Player.Health; damageFade=Mathf.MoveTowards(damageFade,0,Time.deltaTime);
-            if(Player.transform.position.y<-12) { Player.TakeDamage(25,Player.transform.position-Vector3.up); Player.ResetAt(PlayerSpawn); }
-            if(!pixels||pixels.height!=TargetHeight||pixels.width!=TargetWidth)RebuildPixels();
+            if(!GridArena && Player.transform.position.y<-12) { Player.TakeDamage(25,Player.transform.position-Vector3.up); Player.ResetAt(PlayerSpawn); }
         }
         int TargetHeight=>Mathf.Clamp(Mathf.Min(Screen.height,pixelHeight),360,1440);
         int TargetWidth=>Mathf.Clamp(Mathf.RoundToInt(TargetHeight*(float)Screen.width/Mathf.Max(1,Screen.height)),480,3440);
         void RebuildPixels()
         {
-            if(pixels){Player.ViewCamera.targetTexture=null;pixels.Release();Destroy(pixels);}
+            if(pixels){Player.ViewCamera.targetTexture=null;if(GridArena)GridArena.Overview.targetTexture=null;pixels.Release();Destroy(pixels);}
             pixels=new RenderTexture(TargetWidth,TargetHeight,24,RenderTextureFormat.ARGB32){name="IRON PULSE // smooth retro framebuffer",filterMode=FilterMode.Bilinear,antiAliasing=1};
-            pixels.Create(); Player.ViewCamera.targetTexture=pixels;
+            pixels.Create(); RenderCamera.targetTexture=pixels;
         }
-        void LateUpdate(){ if(Player&&Player.ViewCamera&&!pixels)RebuildPixels(); }
+        Camera RenderCamera => GridArena && !HasBegun ? GridArena.Overview : Player.ViewCamera;
+        void LateUpdate(){ if(Player&&Player.ViewCamera&&(!pixels||pixels.height!=TargetHeight||pixels.width!=TargetWidth))RebuildPixels(); }
+
+        void ShowOverview(bool show)
+        {
+            Player.ViewCamera.targetTexture = null;
+            GridArena.Overview.targetTexture = null;
+            Player.gameObject.SetActive(!show);
+            GridArena.Overview.gameObject.SetActive(show);
+            GridArena.Overview.enabled = show;
+            GridArena.Overview.GetComponent<AudioListener>().enabled = show;
+            if (pixels) RenderCamera.targetTexture = pixels;
+        }
+
+        internal void ApplyGridSettings(float volume, float sensitivity, int fieldOfView, int renderHeight)
+        {
+            Muted = volume <= 0f;
+            AudioListener.volume = volume;
+            Player.LookSensitivity = sensitivity;
+            Player.BaseFieldOfView = fieldOfView;
+            Player.ViewCamera.fieldOfView = fieldOfView;
+            pixelHeight = renderHeight;
+        }
+
         public void SetPause(bool paused)
-        { IsPaused=paused; Time.timeScale=paused?0:1; Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked; Cursor.visible=paused; }
-        public void BeginRun(){HasBegun=true;SetPause(false);Label(IsCity?"CLEANSE THE INFESTATION":"PURGE THE REACTOR",orange);}
+        {
+            IsPaused=paused; Time.timeScale=paused?0:1; Cursor.lockState=paused?CursorLockMode.None:CursorLockMode.Locked; Cursor.visible=paused;
+            if (gridMenu != null && HasBegun && !Player.IsDead)
+            {
+                if (paused && !gridMenu.Visible) gridMenu.ShowPause();
+                if (!paused) gridMenu.Close();
+            }
+        }
+        public void BeginRun()
+        {
+            if (GridArena) { if (!HasBegun) StartGridRun(false); return; }
+            HasBegun=true;SetPause(false);Label(IsCity?"CLEANSE THE INFESTATION":"PURGE THE REACTOR",orange);
+        }
+
+        void ClearGridScore()
+        {
+            Kills = Executions = Score = Combo = ShotsFired = 0;
+            elapsed = damageFade = reticleImpulse = shotFlash = hitUntil = labelUntil = 0;
+            hurtLastHealth = 100;
+        }
+
+        void StartGridRun(bool retry)
+        {
+            ClearGridScore();
+            HasBegun = true;
+            ShowOverview(false);
+            if (retry) gridRun.Retry(); else gridRun.Start(GridArena.Index);
+            gridMenu.Close();
+            SetPause(false);
+        }
         public void SwitchLocation()
         {
+            if (GridArena) { if (!HasBegun) GridArena.Show((GridArena.Index+1)%GridArena.Decks.Length); return; }
             if(HasBegun&&!IsPaused&&!Player.IsDead)return;
             string next=IsCity?FurnaceSceneName:CitySceneName;
             if(!Application.CanStreamedLevelBeLoaded(next)){Label("LOCATION NOT AVAILABLE",orange);return;}
             Time.timeScale=1;SceneManager.LoadScene(next);
         }
-        public void ReturnToTitle(){Restart();HasBegun=false;SetPause(true);}
+        public void ReturnToTitle()
+        {
+            if (GridArena)
+            {
+                gridRun.Clear(); ClearGridScore(); HasBegun=false;
+                ShowOverview(true); gridMenu.ShowHome(); SetPause(true); return;
+            }
+            Restart();HasBegun=false;SetPause(true);
+        }
         void SpawnWave()
         {
             Wave++; int count=Mathf.Min(6+Wave*2,18); var spawns=IsCity?IPInfectedCity.EnemySpawns:IPWorld.EnemySpawns;
@@ -153,16 +238,19 @@ namespace IronPulse
         }
         public void EnemyKilled(IPEnemy enemy,bool executed)
         {
+            if (GridArena && !gridRun.Retire(enemy)) return;
             Kills++; Combo++; comboAt=Time.time; if(executed)Executions++;
             if(Player)Player.AddUltimateCharge(executed?24f:12f);
             Score+=(executed?500:100)*Mathf.Clamp(Combo,1,8);
             styleAction=executed?"+ EXECUTION / HEALTH RESTORED":"+ " +(enemy.Kind==IPEnemyKind.Ranged?"GUNNER DOWN":enemy.Kind==IPEnemyKind.Melee?"SLASHER DOWN":"ANDROID DOWN");
             Hit(true);
+            if (GridArena) return;
             int live=0; foreach(var e in FindObjectsByType<IPEnemy>(FindObjectsSortMode.None))if(e&&!e.IsDead&&e!=enemy)live++;
             if(live==0) { nextWaveAt=Time.time+4; Label("SECTOR CLEAR  //  NEXT WAVE",cyan); Player.Heal(12); }
         }
         public void Restart()
         {
+            if (GridArena) { StartGridRun(true); return; }
             foreach(var e in FindObjectsByType<IPEnemy>(FindObjectsSortMode.None))Destroy(e.gameObject);
             foreach(var p in FindObjectsByType<IPProjectile>(FindObjectsSortMode.None))Destroy(p.gameObject);
             Player.ResetAt(PlayerSpawn); Player.Heal(100); Wave=Kills=Executions=Score=Combo=ShotsFired=0; elapsed=0; nextWaveAt=-1;
@@ -213,9 +301,18 @@ namespace IronPulse
             if(!Player)return;SetupGUI(); GUI.depth=-50;
             GUI.matrix=Matrix4x4.TRS(Vector3.zero,Quaternion.identity,new Vector3(Screen.width/1280f,Screen.height/720f,1));
             if(pixels){GUI.color=Color.white;GUI.DrawTexture(new Rect(0,0,1280,720),pixels,ScaleMode.StretchToFill,false);}
-            GUI.color=new Color(1,1,1,.15f);GUI.DrawTextureWithTexCoords(new Rect(0,0,1280,720),scanlines,new Rect(0,0,1,180));GUI.color=Color.white;
+            if (GridArena)
+            {
+                float scale = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
+                var origin = new Vector3((Screen.width-1280*scale)*.5f,(Screen.height-720*scale)*.5f,0);
+                GUI.matrix = Matrix4x4.TRS(origin,Quaternion.identity,new Vector3(scale,scale,1));
+                if (gridMenu.Visible) { gridMenu.Draw(); return; }
+            }
+            else
+            { GUI.color=new Color(1,1,1,.15f);GUI.DrawTextureWithTexCoords(new Rect(0,0,1280,720),scanlines,new Rect(0,0,1,180));GUI.color=Color.white; }
             if(!HasBegun){DrawTitle();return;}
             DrawHUD();
+            if (GridArena) gridMenu.DrawTransition();
             if(shotFlash>0)Rect(0,0,1280,720,new Color(1,.5f,.18f,shotFlash*.025f));
             if(damageFade>0){Rect(0,0,1280,20,new Color(1,.05f,0,damageFade));Rect(0,700,1280,20,new Color(1,.05f,0,damageFade));Rect(0,0,12,720,new Color(1,.05f,0,damageFade));Rect(1268,0,12,720,new Color(1,.05f,0,damageFade));}
             if(Player.IsDead)
@@ -245,10 +342,13 @@ namespace IronPulse
         }
         void DrawHUD()
         {
-            Rect(30,28,5,45,orange);Text(47,25,(IsCity?"CITY 10":"SECTOR 09")+"  /  WAVE "+Wave.ToString("00"),Color.white,21);
-            Text(48,53,TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss")+"  •  "+Kills.ToString("000")+" ELIMINATED",new Color(.55f,.7f,.76f),14);
+            if (GridArena) Rect(24,18,340,65,new Color(.024f,.035f,.055f,.86f));
+            Rect(30,28,5,45,GridArena ? GridArena.Layout.Accent : orange);
+            Text(47,25,GridArena ? "ВОЛНА "+Wave.ToString("00")+"  /  "+LocationName.ToUpperInvariant() : (IsCity?"CITY 10":"SECTOR 09")+"  /  WAVE "+Wave.ToString("00"),Color.white,21);
+            Text(48,53,TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss")+"  •  "+(GridArena ? "ОСТАЛОСЬ  "+gridRun.Remaining : Kills.ToString("000")+" ELIMINATED"),new Color(.72f,.81f,.86f),14);
             string rank=Combo>=12?"S":Combo>=8?"A":Combo>=5?"B":Combo>=2?"C":"D";
-            Color rankColor=Combo>=8?orange:cyan;Text(941,28,IsCity?"NEST // PURGE":"REACTOR // PURGE",Color.white,23);
+            if (GridArena) Rect(928,18,319,73,new Color(.024f,.035f,.055f,.86f));
+            Color rankColor=Combo>=8?orange:cyan;Text(941,28,GridArena ? "УСТРАНЕНО   "+Kills.ToString("00") : IsCity?"NEST // PURGE":"REACTOR // PURGE",Color.white,23);
             Text(941,62,"COMBAT "+rank+"  /  "+Score.ToString("000000"),rankColor,15);
             if(Combo>0){Text(941,91,Combo+"x  "+(Combo>=8?"RAMPAGE":"CHAIN"),rankColor,19);Text(830,121,styleAction,rankColor,12);Rect(941,148,270*Mathf.Clamp01(1-(Time.time-comboAt)/5),3,rankColor);}
             Rect(30,606,295,88,new Color(ink.r,ink.g,ink.b,.86f));Rect(30,606,5,88,cyan);
@@ -290,7 +390,7 @@ namespace IronPulse
             switch(style){case IPExecutionStyle.BackstepCrush:return "KNEECAP AND CRUSH";case IPExecutionStyle.TwinArmBreak:return "TWIN ARM BREAK";case IPExecutionStyle.StrafeLeft:return "LEFT CROSSCUT";case IPExecutionStyle.StrafeRight:return "RIGHT CROSSCUT";case IPExecutionStyle.DashThrust:return "DASH IMPALEMENT";case IPExecutionStyle.RisingCut:return "RISING SEVER";case IPExecutionStyle.AerialPlunge:return "DEATH FROM ABOVE";case IPExecutionStyle.RearCut:return "TURN AND TEAR";default:return "CROSS SLASH";}
         }
         void OnDestroy()
-        {if(pixels){pixels.Release();Destroy(pixels);}if(Instance!=this)return;Time.timeScale=1;IsPaused=false;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;Instance=null;}
+        {if(pixels){if(Player&&Player.ViewCamera)Player.ViewCamera.targetTexture=null;if(GridArena&&GridArena.Overview)GridArena.Overview.targetTexture=null;pixels.Release();Destroy(pixels);}if(Instance!=this)return;Time.timeScale=1;IsPaused=false;Cursor.lockState=CursorLockMode.None;Cursor.visible=true;Instance=null;}
     }
     public class IPFragment : MonoBehaviour
     {

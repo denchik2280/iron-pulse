@@ -90,7 +90,9 @@ namespace IronPulse.Editor
 
         public static void EnsureBuildScenes()
         {
-            var entries=new System.Collections.Generic.List<EditorBuildSettingsScene>{new EditorBuildSettingsScene(ScenePath,true)};
+            var entries=new System.Collections.Generic.List<EditorBuildSettingsScene>();
+            if(File.Exists(IPGridSceneBuilder.ScenePath))entries.Add(new EditorBuildSettingsScene(IPGridSceneBuilder.ScenePath,true));
+            entries.Add(new EditorBuildSettingsScene(ScenePath,true));
             if(File.Exists(CityScenePath))entries.Add(new EditorBuildSettingsScene(CityScenePath,true));
             var paths=new System.Collections.Generic.HashSet<string>();
             foreach(var entry in entries)paths.Add(entry.path);

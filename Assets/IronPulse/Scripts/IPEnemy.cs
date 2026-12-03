@@ -367,7 +367,9 @@ namespace IronPulse
                 return;
             }
 
-            bool canSee = distance < attackRange + 1f && HasLineOfSight();
+            var grid = IPGame.Instance ? IPGame.Instance.GridArena : null;
+            bool levelWithTarget = !grid || Kind == IPEnemyKind.Ranged || Mathf.Abs(player.transform.position.y - transform.position.y) < 1.9f;
+            bool canSee = levelWithTarget && distance < attackRange + 1f && HasLineOfSight();
             if (cooldown <= 0f && distance <= attackRange && canSee && !player.IsExecuting)
             {
                 StartAttack();
@@ -382,7 +384,8 @@ namespace IronPulse
                 if (distance < 7f) move -= direction * .7f;
                 else if (distance > 12f) move += direction;
             }
-            else if (distance < attackRange * .75f) move = Vector3.zero;
+            else if (distance < attackRange * .75f && (!grid || canSee)) move = Vector3.zero;
+            else if (grid) move = grid.PursuitDirection(transform.position, player.transform.position, direction);
             if (move.sqrMagnitude > 1f) move.Normalize();
             move = AvoidObstacle(move);
             ApplyGravity(move * speed, dt);

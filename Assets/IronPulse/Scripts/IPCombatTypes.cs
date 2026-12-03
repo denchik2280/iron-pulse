@@ -1,6 +1,6 @@
 namespace IronPulse
 {
-    public enum IPLevelKind { Furnace, InfectedCity }
+    public enum IPLevelKind { Furnace, InfectedCity, NeonGrid }
     public enum IPWeaponKind { Pistol, Rifle, Shotgun }
     public enum IPExecutionStyle
     {

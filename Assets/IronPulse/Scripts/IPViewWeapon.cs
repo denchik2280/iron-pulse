@@ -920,13 +920,14 @@ namespace IronPulse
         public void AddShells(int amount)
         {if(!UsesReload)return;ammunition[2]=Mathf.Clamp(ammunition[2]+amount,0,2);RefreshChambers();}
 
-        public void ResetAmmo()
+        public void ResetAmmo(bool keepWeapon = false)
         {
             ammunition[0]=12;ammunition[1]=30;ammunition[2]=2;reloadTime=-1f;shotCooldown=0f;executionProgress=-1f;switchTime=0f;recoil=0f;recoilVelocity=0f;
             punchProgress=ultimateProgress=-1f;actionRecovery=0f;hasExecutionVictim=hasPunchVictim=false;
             recoilPitch=recoilPitchVelocity=recoilRoll=recoilRollVelocity=0f;
             pendingWeapon=-1;ShotsFired=0;spentShells[0]=spentShells[1]=false;HideReloadShells();
-            CurrentWeapon=IPWeaponKind.Shotgun;if(viewRoot!=null){SetWeaponVisibility();RefreshChambers();if(bladeTrail){bladeTrail.emitting=false;bladeTrail.Clear();}}
+            if (!keepWeapon) CurrentWeapon=IPWeaponKind.Shotgun;
+            if(viewRoot!=null){SetWeaponVisibility();RefreshChambers();if(bladeTrail){bladeTrail.emitting=false;bladeTrail.Clear();}}
         }
 
         public void SwitchWeapon(int index)
